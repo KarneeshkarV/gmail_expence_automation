@@ -57,15 +57,35 @@ ram_usage_percent() {
   echo "$usage"
 }
 
-# Fire a desktop notification (Mako) for any failure, and log it.
+# Prefer Omarchy's notify wrapper (Mako + glyph styling); fall back to notify-send.
 # Resolves the DBUS session bus so it works from cron/systemd too.
-notify_error() {
-  local title="$1" msg="$2"
+_OMARCHY_NOTIFY=""
+if command -v omarchy-notification-send >/dev/null 2>&1; then
+  _OMARCHY_NOTIFY="$(command -v omarchy-notification-send)"
+elif [[ -x "${HOME}/.local/share/omarchy/bin/omarchy-notification-send" ]]; then
+  _OMARCHY_NOTIFY="${HOME}/.local/share/omarchy/bin/omarchy-notification-send"
+fi
+
+_with_session_dbus() {
   local uid bus
   uid=$(id -u)
-  bus=$(find /run/user/"$uid"/ -name "bus" 2>/dev/null | head -1)
-  if [[ -n "$bus" ]]; then
-    DBUS_SESSION_BUS_ADDRESS="unix:path=$bus" notify-send \
+  if [[ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then
+    bus=$(find /run/user/"$uid"/ -name "bus" 2>/dev/null | head -1)
+    if [[ -n "$bus" ]]; then
+      export DBUS_SESSION_BUS_ADDRESS="unix:path=$bus"
+    fi
+  fi
+  "$@"
+}
+
+# Fire a desktop notification (Omarchy/Mako) for any failure, and log it.
+notify_error() {
+  local title="$1" msg="$2"
+  if [[ -n "$_OMARCHY_NOTIFY" ]]; then
+    _with_session_dbus "$_OMARCHY_NOTIFY" "󰀨" "$title" "$msg" \
+      -u critical --icon=dialog-error --app-name="HDFC Sync" 2>/dev/null || true
+  else
+    _with_session_dbus notify-send \
       --urgency=critical \
       --icon=dialog-error \
       --app-name="HDFC Sync" \
@@ -75,15 +95,15 @@ notify_error() {
   printf '%s [ERROR] %s: %s\n' "$(date --iso-8601=seconds)" "$title" "$msg" >> "$LOG_FILE"
 }
 
-# Non-critical desktop notification (Mako). Used for alerts that should not
-# abort the pipeline, e.g. HDFC mail that looks like a spend but did not parse.
+# Non-critical desktop notification (Omarchy/Mako). Used for alerts that should
+# not abort the pipeline, e.g. HDFC mail that looks like a spend but did not parse.
 notify_info() {
   local title="$1" msg="$2"
-  local uid bus
-  uid=$(id -u)
-  bus=$(find /run/user/"$uid"/ -name "bus" 2>/dev/null | head -1)
-  if [[ -n "$bus" ]]; then
-    DBUS_SESSION_BUS_ADDRESS="unix:path=$bus" notify-send \
+  if [[ -n "$_OMARCHY_NOTIFY" ]]; then
+    _with_session_dbus "$_OMARCHY_NOTIFY" "󰀦" "$title" "$msg" \
+      -u normal --icon=dialog-warning --app-name="HDFC Sync" 2>/dev/null || true
+  else
+    _with_session_dbus notify-send \
       --urgency=normal \
       --icon=dialog-warning \
       --app-name="HDFC Sync" \
@@ -91,6 +111,14 @@ notify_info() {
       "$msg" 2>/dev/null || true
   fi
   printf '%s [INFO] %s: %s\n' "$(date --iso-8601=seconds)" "$title" "$msg" >> "$LOG_FILE"
+}
+
+# True when gog/Google returned an auth failure (Python already fires Omarchy
+# for these; shell skips a second critical popup to avoid spam).
+is_gog_auth_error() {
+  local text="$1"
+  echo "$text" | grep -qiE \
+    'invalid_grant|token has been expired or revoked|token expired|token revoked|unauthorized|unauthenticated|not authenticated|authentication required|auth required|access_denied|access denied|no credentials|credentials not found|login required|re-authenticate|reauthenticate'
 }
 
 # Alert if the sync flagged HDFC expense-looking mail it could not parse.
@@ -147,16 +175,17 @@ PY
 }
 
 # Run a pipeline step; on any non-zero exit, fire a notification and abort.
-# Recognises the OAuth invalid_grant case and gives a more actionable message.
+# Auth failures are already notified by sync_hdfc_expenses.run_gog via Omarchy.
 run_step() {
   local label="$1"; shift
-  local out rc
-  out=$("$@" 2>&1); rc=$?
+  local out rc=0
+  out=$("$@" 2>&1) || rc=$?
   printf '%s\n' "$out"
   if ((rc != 0)); then
-    if echo "$out" | grep -q "invalid_grant"; then
-      notify_error "OAuth Token Expired" \
-        "HDFC Sync: Gmail OAuth token expired (invalid_grant). Re-authenticate with: gog auth add karneeshkar68@gmail.com"
+    if is_gog_auth_error "$out"; then
+      local account="${GOG_ACCOUNT:-<account>}"
+      printf '%s [ERROR] gog auth: re-run gog auth add %s\n' \
+        "$(date --iso-8601=seconds)" "$account" >> "$LOG_FILE"
     else
       local snippet
       snippet=$(printf '%s' "$out" | tail -n 5 | tr '\n' ' ')

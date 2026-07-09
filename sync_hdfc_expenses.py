@@ -8,13 +8,14 @@ import email.utils
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 
 DEFAULT_STATE_FILE = ".hdfc_sync_state.json"
@@ -28,6 +29,30 @@ DEFAULT_LOOKBACK_DAYS = 90
 DEFAULT_SEARCH_BUFFER_DAYS = 3
 # Warn if the newest sheet transaction is older than this (sync likely stalled).
 DEFAULT_STALE_ALERT_DAYS = 10
+
+# gog / Google OAuth failure markers. Keep network/DNS failures out of this
+# list so only real auth problems fire a desktop notification.
+_GOG_AUTH_MARKERS: Tuple[str, ...] = (
+    "invalid_grant",
+    "token has been expired or revoked",
+    "token expired",
+    "token revoked",
+    "unauthorized",
+    "unauthenticated",
+    "not authenticated",
+    "authentication required",
+    "auth required",
+    "access_denied",
+    "access denied",
+    "no credentials",
+    "credentials not found",
+    "login required",
+    "re-authenticate",
+    "reauthenticate",
+    "refresh token",
+)
+# One Omarchy notification per process so a multi-call failure does not spam.
+_gog_auth_notified = False
 
 # Subjects/snippets that look transactional but never represent a real spend.
 # These keep promotional and account-service mail out of the "failed to parse"
@@ -43,6 +68,15 @@ NON_TXN_MARKERS: List[str] = [
     "limit increase", "upgrade your", "exclusive", "introducing",
     "registering", "registration", "successfully read",
 ]
+
+# ── Gmail label auto-tagging ─────────────────────────────────────────────────
+# Every HDFC alert mail is labelled by money-direction, independent of whether
+# it parses into a sheet row. Credit keywords are checked first so a refund that
+# mentions "Credit Card" is still tagged credit, not debit.
+LABEL_CREDIT = "Bank/Bank Credit"
+LABEL_DEBIT = "Bank/Bank Debit"
+CREDIT_KEYWORDS = ("credited", "refund", "reversal", "reversed", "cashback")
+DEBIT_KEYWORDS = ("debited", "spent", "purchase", "upi txn")
 
 # ── Auto-categorisation rules ────────────────────────────────────────────────
 # Each rule is (category, [keywords]).  First match wins (order matters).
@@ -220,6 +254,100 @@ def load_dotenv(path: Path) -> None:
             os.environ[key] = value
 
 
+def _is_gog_auth_error(text: str) -> bool:
+    lowered = text.lower()
+    return any(marker in lowered for marker in _GOG_AUTH_MARKERS)
+
+
+def _ensure_session_dbus() -> None:
+    """Point at the user session bus so notifications work from systemd/cron."""
+    if os.environ.get("DBUS_SESSION_BUS_ADDRESS"):
+        return
+    bus = Path(f"/run/user/{os.getuid()}/bus")
+    if bus.exists():
+        os.environ["DBUS_SESSION_BUS_ADDRESS"] = f"unix:path={bus}"
+
+
+def _find_omarchy_notification_send() -> Optional[str]:
+    which = shutil.which("omarchy-notification-send")
+    if which:
+        return which
+    candidates = [
+        Path.home() / ".local/share/omarchy/bin/omarchy-notification-send",
+        Path("/usr/local/bin/omarchy-notification-send"),
+    ]
+    for path in candidates:
+        if path.is_file() and os.access(path, os.X_OK):
+            return str(path)
+    return None
+
+
+def notify_gog_auth_issue(
+    gog_account: Optional[str],
+    detail: str,
+) -> None:
+    """Fire an Omarchy desktop notification when gog reports an auth failure."""
+    global _gog_auth_notified
+    if _gog_auth_notified:
+        return
+    _gog_auth_notified = True
+
+    account = gog_account or os.getenv("GOG_ACCOUNT") or "<account>"
+    snippet = " ".join(detail.split())
+    if len(snippet) > 180:
+        snippet = snippet[:177] + "..."
+    body = (
+        f"Gmail/Sheets OAuth needs re-auth for {account}. "
+        f"Run: gog auth add {account}"
+    )
+    if snippet:
+        body = f"{body}\n{snippet}"
+
+    _ensure_session_dbus()
+    env = os.environ.copy()
+    omarchy = _find_omarchy_notification_send()
+    try:
+        if omarchy:
+            subprocess.run(
+                [
+                    omarchy,
+                    "󰌾",
+                    "gog auth expired",
+                    body,
+                    "-u",
+                    "critical",
+                    "--app-name=HDFC Sync",
+                    "--icon=dialog-error",
+                ],
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=10,
+                check=False,
+            )
+            return
+        # Fallback when Omarchy tooling is not on PATH (still hits Mako).
+        if shutil.which("notify-send"):
+            subprocess.run(
+                [
+                    "notify-send",
+                    "--urgency=critical",
+                    "--icon=dialog-error",
+                    "--app-name=HDFC Sync",
+                    "gog auth expired",
+                    body,
+                ],
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=10,
+                check=False,
+            )
+    except (OSError, subprocess.SubprocessError):
+        # Notification is best-effort; never mask the original gog error.
+        pass
+
+
 def run_gog(args: List[str], gog_account: Optional[str]) -> Dict[str, Any]:
     cmd = ["gog"]
     if gog_account:
@@ -229,6 +357,9 @@ def run_gog(args: List[str], gog_account: Optional[str]) -> Dict[str, Any]:
 
     proc = subprocess.run(cmd, capture_output=True, text=True)
     if proc.returncode != 0:
+        combined = f"{proc.stdout}\n{proc.stderr}"
+        if _is_gog_auth_error(combined):
+            notify_gog_auth_issue(gog_account, combined)
         raise RuntimeError(
             f"gog command failed: {' '.join(cmd)}\nstdout: {proc.stdout}\nstderr: {proc.stderr}"
         )
@@ -347,12 +478,23 @@ def is_expense_candidate(subject: str, snippet: str) -> bool:
     if any(marker in text for marker in NON_TXN_MARKERS):
         return False
 
-    expense_keywords = ["debited", "spent", "purchase", "upi txn"]
-    income_keywords = ["credited", "refund", "reversal", "cashback", "reversed"]
-
-    has_expense = any(word in text for word in expense_keywords)
-    has_income = any(word in text for word in income_keywords)
+    has_expense = any(word in text for word in DEBIT_KEYWORDS)
+    has_income = any(word in text for word in CREDIT_KEYWORDS)
     return has_expense and not has_income
+
+
+def classify_direction(subject: str, snippet: str) -> Optional[str]:
+    """Tag an HDFC alert mail by money-direction for Gmail labelling.
+
+    Credit is checked first so a refund mentioning "Credit Card" stays credit.
+    Returns "credit", "debit", or None when neither set of keywords matches.
+    """
+    text = f"{subject} {snippet}".lower()
+    if any(word in text for word in CREDIT_KEYWORDS):
+        return "credit"
+    if any(word in text for word in DEBIT_KEYWORDS):
+        return "debit"
+    return None
 
 
 def unparsed_reason(subject: str, snippet: str) -> str:
@@ -362,7 +504,7 @@ def unparsed_reason(subject: str, snippet: str) -> str:
     text = f"{subject} {snippet}".lower()
     if any(marker in text for marker in NON_TXN_MARKERS):
         return "non_txn_marker"
-    if any(word in text for word in ("credited", "refund", "reversal", "cashback")):
+    if any(word in text for word in CREDIT_KEYWORDS):
         return "income_or_reversal"
     return "no_expense_keyword"
 
@@ -484,7 +626,7 @@ def search_threads(
     )
     query = (
         "(from:alerts@hdfcbank.net OR from:alerts@hdfcbank.com OR from:alerts@hdfcbank.bank.in) "
-        '("Credit Card" OR "UPI txn" OR debited OR transaction) '
+        '("Credit Card" OR "UPI txn" OR debited OR credited OR refund OR reversal OR transaction) '
         f"{window}"
     )
     payload = run_gog(["gmail", "search", query, "--max", "1000"], config.gog_account)
@@ -494,6 +636,112 @@ def search_threads(
 def get_thread_messages(config: Config, thread_id: str) -> List[Dict[str, Any]]:
     payload = run_gog(["gmail", "thread", "get", thread_id], config.gog_account)
     return payload.get("thread", {}).get("messages", [])
+
+
+def get_label_map(config: Config) -> Dict[str, str]:
+    """Return a {label_name: label_id} map, or {} if the lookup fails.
+
+    An empty map disables labelling for the run (idempotency check below treats
+    every mail as already-labelled) while the rest of the sync continues.
+    """
+    try:
+        payload = run_gog(["gmail", "labels", "list"], config.gog_account)
+    except RuntimeError as exc:
+        print(f"  (label lookup failed, skipping auto-tag: {exc})", file=sys.stderr)
+        return {}
+    labels = payload.get("labels") if isinstance(payload, dict) else payload
+    result: Dict[str, str] = {}
+    for label in labels or []:
+        name = label.get("name")
+        lid = label.get("id")
+        if name and lid:
+            result[name] = lid
+    return result
+
+
+def apply_bank_label(
+    config: Config,
+    message: Dict[str, Any],
+    label_map: Dict[str, str],
+    counters: Counter,
+) -> None:
+    """Add the Bank Credit/Debit Gmail label to one HDFC alert mail.
+
+    Idempotent: skips mail that already carries the target label (via labelIds,
+    no extra API call). A failed modify warns and continues — one bad mail must
+    never abort the sync.
+    """
+    if not label_map:
+        return
+    from_header = get_header(message, "From")
+    if "hdfcbank" not in from_header.lower():
+        return
+
+    subject = get_header(message, "Subject")
+    snippet = message.get("snippet", "")
+    direction = classify_direction(subject, snippet)
+    if not direction:
+        return
+
+    target = LABEL_CREDIT if direction == "credit" else LABEL_DEBIT
+    target_id = label_map.get(target)
+    if not target_id:
+        return
+
+    message_id = message.get("id")
+    if not message_id:
+        return
+    if target_id in message.get("labelIds", []):
+        return
+
+    if config.dry_run:
+        print(f"[LABEL {direction}] {message_id} | {subject[:70]}")
+        counters[direction] += 1
+        return
+
+    try:
+        run_gog(
+            ["gmail", "messages", "modify", message_id, "--add", target],
+            config.gog_account,
+        )
+    except RuntimeError as exc:
+        print(f"  (label modify failed for {message_id}: {exc})", file=sys.stderr)
+        return
+    counters[direction] += 1
+
+
+def label_backfill(config: Config) -> int:
+    """Stand-alone pass: label every HDFC alert mail in the window.
+
+    No sheet or state writes — purely tags mail by direction. Honors --dry-run
+    and --since (else falls back to the rolling lookback window).
+    """
+    label_map = get_label_map(config)
+    if not label_map:
+        print("No labels available; nothing to do.")
+        return 1
+
+    since = config.since.replace("-", "/") if config.since else None
+    threads = search_threads(config, since=since)
+    counters: Counter = Counter()
+    scanned = 0
+    for thread in threads:
+        thread_id = thread.get("id")
+        if not thread_id:
+            continue
+        for message in get_thread_messages(config, thread_id):
+            if "hdfcbank" not in get_header(message, "From").lower():
+                continue
+            scanned += 1
+            apply_bank_label(config, message, label_map, counters)
+
+    window = since or f"newer_than:{config.lookback_days}d"
+    print(
+        f"Backfill window: {window} | Scanned HDFC mails: {scanned} | "
+        f"Labelled credit: {counters['credit']}, debit: {counters['debit']}"
+        f"{' (dry-run)' if config.dry_run else ''}"
+    )
+    return 0
 
 
 def ensure_sheet(config: Config, state: Dict[str, Any]) -> str:
@@ -1089,12 +1337,20 @@ def main() -> int:
         help="Scan the lookback window (ignoring processed state) and write "
         "every unparsed HDFC mail to the debug file. No sheet/state writes.",
     )
+    parser.add_argument(
+        "--label-backfill", action="store_true",
+        help="Tag every HDFC alert mail in the window with the Bank Credit/"
+        "Debit Gmail label (skips already-labelled mail). No sheet/state writes. "
+        "Honors --since and --dry-run.",
+    )
     args = parser.parse_args()
 
     config = build_config(args)
 
     if args.scan_unparsed:
         return scan_unparsed(config)
+    if args.label_backfill:
+        return label_backfill(config)
     if args.report:
         return generate_report(config)
     if args.retag:
@@ -1153,6 +1409,9 @@ def main() -> int:
                 if len(row) > 7 and row[7].strip():
                     processed_ids.add(row[7].strip())
 
+    label_map = get_label_map(config)
+    label_counts: Counter = Counter()
+
     threads = search_threads(config, since=search_since)
     transactions: List[Dict[str, Any]] = []
 
@@ -1164,8 +1423,15 @@ def main() -> int:
         messages = get_thread_messages(config, thread_id)
         for message in messages:
             message_id = message.get("id")
-            if not message_id or message_id in processed_ids:
-                if args.debug and message_id:
+            if not message_id:
+                continue
+
+            # Label by direction before the processed-id skip so already-synced
+            # mail still gets tagged (idempotent — skips mail already labelled).
+            apply_bank_label(config, message, label_map, label_counts)
+
+            if message_id in processed_ids:
+                if args.debug:
                     print(f"[SKIP already-processed] {message_id}")
                 continue
 
@@ -1291,6 +1557,7 @@ def main() -> int:
         f"Scanned threads: {len(threads)} | Parsed new expenses: {len(transactions)} | "
         f"Unparsed expense candidates: {len(new_unparsed)} | "
         f"Unparsed HDFC mails logged: {len(unparsed_debug)} | "
+        f"Labelled credit: {label_counts['credit']}, debit: {label_counts['debit']} | "
         f"Tagging: pulled {pulled_count} edits, pushed {pushed_count} rows | "
         f"Spreadsheet: {spreadsheet_id} | Tab: {tab_name}"
     )
