@@ -15,7 +15,7 @@ from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 
 DEFAULT_STATE_FILE = ".hdfc_sync_state.json"
@@ -67,6 +67,11 @@ NON_TXN_MARKERS: List[str] = [
     "lucky", "congratulations", "personal loan", "loan offer",
     "limit increase", "upgrade your", "exclusive", "introducing",
     "registering", "registration", "successfully read",
+    # ICICI service/noise mail that mentions the card but is not a spend.
+    # Payee markers are the exact service-mail phrases so a real payment mail
+    # ("...payment of Rs.X towards NAME...") is never suppressed.
+    "declined", "usage control", "usage settings",
+    "payee successfully", "payee has been", "payee list",
 ]
 
 # ── Gmail label auto-tagging ─────────────────────────────────────────────────
@@ -76,7 +81,12 @@ NON_TXN_MARKERS: List[str] = [
 LABEL_CREDIT = "Bank/Bank Credit"
 LABEL_DEBIT = "Bank/Bank Debit"
 CREDIT_KEYWORDS = ("credited", "refund", "reversal", "reversed", "cashback")
-DEBIT_KEYWORDS = ("debited", "spent", "purchase", "upi txn")
+# "has been used" / "made an online" are ICICI-distinctive spend phrasings
+# (card spend, and NEFT/IMPS/UPI account payments respectively).
+DEBIT_KEYWORDS = (
+    "debited", "spent", "purchase", "upi txn",
+    "has been used", "made an online",
+)
 
 # ── Auto-categorisation rules ────────────────────────────────────────────────
 # Each rule is (category, [keywords]).  First match wins (order matters).
@@ -101,6 +111,8 @@ CATEGORY_RULES: List[tuple] = [
         "anirban hazra", "anirbanhazra",
         "sri matha vaibhava", "sri guru raghavendra", "mc donalds",
         "saurav ventures", "dotpe",
+        "thayilpattiyin krishna pannai paal", "sugarcane juice",
+        "aduthurai seetharama",
     ]),
     ("Transport", [
         "redbus", "rapido", "uber", "ola", "metro", "bmtc", "bus",
@@ -119,6 +131,7 @@ CATEGORY_RULES: List[tuple] = [
         "stripe-z.ai", "eversub", "soic", "raz*soic", "linkedin",
         "airtel", "jio", "netflix", "spotify", "amazon prime",
         "tamizkumaran", "corequest",
+        "digitalocean.com", "render.com", "anomaly",
     ]),
     ("Rent", [
         "rentok", "eazyapp", "eazypg", "sandhya p g", "sandhya pg",
@@ -150,15 +163,18 @@ CATEGORY_RULES: List[tuple] = [
         "vendolite", "dhanush store", "neels super",
         "brida home", "durga leather",
         "selvin store", "sgp shriiwisdom", "vm group", "asspl",
-        "cred club",
+        "cred club", "vel enterprises", "elayaraaja electronics",
     ]),
     ("Groceries", [
         "kpn farm", "kpn ff", "thefarmer", "farm fresh",
         "sowbhagya", "sri jayadurga",
         "patel trading", "provission store", "provision store",
+        "zepto marketplace", "pravin super store", "dhanusu store",
     ]),
     ("Fuel", [
         "aboorva glo", "srinivasa service", "platinum petro",
+        "hanu vishvas filling", "medchal service statio",
+        "mc agencies", "murugan agency", "lingammal ramaraju",
     ]),
     # One-off vehicle purchase (bike) — kept out of Personal Transfer.
     ("Vehicle", [
@@ -186,10 +202,11 @@ CATEGORY_RULES: List[tuple] = [
     ]),
     ("Travel", [
         "hosteller", "hostel", "oyo", "airbnb", "treebo", "fabhotels",
+        "goibibo",
     ]),
     ("Misc", [
         "airplaza retail", "brokentusk", "lavanya enterprises",
-        "mas forum", "victorious",
+        "mas forum", "victorious", "uidai",
     ]),
 ]
 
@@ -434,6 +451,11 @@ def normalize_txn_date(value: str) -> str:
         ("%d %b %Y %H:%M", "%Y-%m-%d %H:%M:%S"),
         ("%d %b, %Y", "%Y-%m-%d"),
         ("%d %b %Y", "%Y-%m-%d"),
+        # ICICI: "Jul 13, 2026 at 06:03:44" / "Jul 13, 2026 06:29 pm"
+        ("%b %d, %Y %H:%M:%S", "%Y-%m-%d %H:%M:%S"),
+        ("%b %d, %Y %I:%M %p", "%Y-%m-%d %H:%M:%S"),
+        ("%b %d, %Y %H:%M", "%Y-%m-%d %H:%M:%S"),
+        ("%b %d, %Y", "%Y-%m-%d"),
     ]
 
     for pattern, output_pattern in patterns:
@@ -509,7 +531,7 @@ def unparsed_reason(subject: str, snippet: str) -> str:
     return "no_expense_keyword"
 
 
-def parse_credit_card(subject: str, snippet: str) -> Optional[Dict[str, Any]]:
+def parse_hdfc_credit_card(subject: str, snippet: str) -> Optional[Dict[str, Any]]:
     text = f"{subject} {snippet}"
 
     amount_match = re.search(r"Rs\.?\s*([0-9,]+(?:\.[0-9]{1,2})?)", text, re.IGNORECASE)
@@ -547,7 +569,7 @@ def parse_credit_card(subject: str, snippet: str) -> Optional[Dict[str, Any]]:
     }
 
 
-def parse_upi(snippet: str, subject: str) -> Optional[Dict[str, Any]]:
+def parse_hdfc_upi(subject: str, snippet: str) -> Optional[Dict[str, Any]]:
     text = f"{subject} {snippet}".lower()
     if "upi" not in text and "vpa" not in text:
         return None
@@ -588,21 +610,159 @@ def parse_upi(snippet: str, subject: str) -> Optional[Dict[str, Any]]:
     }
 
 
+def parse_icici_credit_card(
+    subject: str, snippet: str
+) -> Optional[Dict[str, Any]]:
+    """Parse an ICICI credit-card spend alert.
+
+    Example snippet:
+      "Your ICICI Bank Credit Card XX7008 has been used for a transaction of
+       INR 331.00 on Jul 13, 2026 at 06:03:44. Info: UPI-656082886461-Cafe Cof."
+    """
+    text = f"{subject} {snippet}"
+    if "credit card" not in text.lower():
+        return None
+    if "declined" in text.lower():
+        return None
+
+    main = re.search(
+        r"Credit Card\s+[Xx*]+(\d{2,4})\s+has been used for a transaction of\s+"
+        r"(?:INR|Rs\.?)\s*([0-9,]+(?:\.[0-9]{1,2})?)\s+on\s+"
+        r"([A-Za-z]{3}\s+\d{1,2},\s*\d{4})"
+        r"(?:\s+at\s+([0-9:]+(?:\s*[apAP][mM])?))?",
+        snippet,
+        re.IGNORECASE,
+    )
+    if not main:
+        return None
+
+    info_match = re.search(
+        r"Info:\s*(.+?)(?:\.\s+The Available|\.\s*$|$)", snippet, re.IGNORECASE
+    )
+    merchant = info_match.group(1).strip() if info_match else ""
+    merchant = re.sub(r"^[A-Za-z]+-\d+-", "", merchant).strip()
+
+    txn_date = main.group(3)
+    if main.group(4):
+        txn_date = f"{txn_date} {main.group(4).upper()}"
+
+    return {
+        "amount": as_float(main.group(2)),
+        "mode": "credit_card",
+        "merchant_or_payee": merchant,
+        "account_or_card": f"XX{main.group(1)}",
+        "reference_no": "",
+        "txn_date": normalize_txn_date(txn_date),
+    }
+
+
+def parse_icici_account(subject: str, snippet: str) -> Optional[Dict[str, Any]]:
+    """Parse an ICICI savings-account UPI/IMPS/NEFT payment alert.
+
+    Example snippet:
+      "You have made an online NEFT payment of Rs. 2000.00 towards KARNEESHKAR V
+       on Jul 13, 2026 at 06:29 pm from your ICICI Bank Savings Account XXXX8904.
+       The Transaction ID is 619418475643."
+    """
+    main = re.search(
+        r"made an online\s+(\w+)\s+payment of\s+(?:INR|Rs\.?)\s*"
+        r"([0-9,]+(?:\.[0-9]{1,2})?)\s+towards\s+(.+?)\s+on\s+"
+        r"([A-Za-z]{3}\s+\d{1,2},\s*\d{4})"
+        r"(?:\s+at\s+([0-9:]+(?:\s*[apAP][mM])?))?"
+        r"\s+from\s+.*?Account\s+[Xx*]+(\d{2,4})",
+        snippet,
+        re.IGNORECASE,
+    )
+    if not main:
+        return None
+
+    ref_match = re.search(
+        r"Transaction ID is\s*([A-Za-z0-9]+)", snippet, re.IGNORECASE
+    )
+
+    txn_date = main.group(4)
+    if main.group(5):
+        txn_date = f"{txn_date} {main.group(5).upper()}"
+
+    return {
+        "amount": as_float(main.group(2)),
+        "mode": main.group(1).lower(),
+        "merchant_or_payee": main.group(3).strip(),
+        "account_or_card": f"XX{main.group(6)}",
+        "reference_no": ref_match.group(1) if ref_match else "",
+        "txn_date": normalize_txn_date(txn_date),
+    }
+
+
+@dataclass
+class Bank:
+    """A bank's Gmail senders, search terms, and ordered spend parsers."""
+
+    name: str
+    from_markers: Tuple[str, ...]
+    search_senders: Tuple[str, ...]
+    query_terms: Tuple[str, ...]
+    parsers: Tuple[Callable[[str, str], Optional[Dict[str, Any]]], ...]
+
+
+BANKS: List[Bank] = [
+    Bank(
+        name="hdfc",
+        from_markers=("hdfcbank",),
+        search_senders=(
+            "alerts@hdfcbank.net",
+            "alerts@hdfcbank.com",
+            "alerts@hdfcbank.bank.in",
+        ),
+        query_terms=(
+            '"Credit Card"', '"UPI txn"', "debited", "credited",
+            "refund", "reversal", "transaction",
+        ),
+        parsers=(parse_hdfc_credit_card, parse_hdfc_upi),
+    ),
+    Bank(
+        name="icici",
+        from_markers=(
+            "customernotification@icici.bank.in",
+            "credit_cards@icici.bank.in",
+        ),
+        search_senders=(
+            "customernotification@icici.bank.in",
+            "credit_cards@icici.bank.in",
+        ),
+        query_terms=('"has been used"', "payment", "transaction"),
+        parsers=(parse_icici_credit_card, parse_icici_account),
+    ),
+]
+
+
+def find_bank(from_header: str) -> Optional[Bank]:
+    """Return the Bank whose sender markers match *from_header*, else None."""
+    lowered = from_header.lower()
+    for bank in BANKS:
+        if any(marker in lowered for marker in bank.from_markers):
+            return bank
+    return None
+
+
 def parse_transaction(message: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     message_id = message.get("id", "")
     snippet = message.get("snippet", "")
     subject = get_header(message, "Subject")
     from_header = get_header(message, "From")
 
-    if "hdfcbank" not in from_header.lower():
+    bank = find_bank(from_header)
+    if not bank:
         return None
 
     if not is_expense_candidate(subject, snippet):
         return None
 
-    parsed = parse_credit_card(subject, snippet)
-    if not parsed:
-        parsed = parse_upi(snippet, subject)
+    parsed: Optional[Dict[str, Any]] = None
+    for parser in bank.parsers:
+        parsed = parser(subject, snippet)
+        if parsed:
+            break
 
     if not parsed:
         return None
@@ -624,11 +784,15 @@ def search_threads(
     window = (
         f"after:{since}" if since else f"newer_than:{config.lookback_days}d"
     )
-    query = (
-        "(from:alerts@hdfcbank.net OR from:alerts@hdfcbank.com OR from:alerts@hdfcbank.bank.in) "
-        '("Credit Card" OR "UPI txn" OR debited OR credited OR refund OR reversal OR transaction) '
-        f"{window}"
+    senders = " OR ".join(
+        f"from:{s}" for bank in BANKS for s in bank.search_senders
     )
+    terms: List[str] = []
+    for bank in BANKS:
+        for term in bank.query_terms:
+            if term not in terms:
+                terms.append(term)
+    query = f"({senders}) ({' OR '.join(terms)}) {window}"
     payload = run_gog(["gmail", "search", query, "--max", "1000"], config.gog_account)
     return payload.get("threads") or []
 
@@ -674,7 +838,7 @@ def apply_bank_label(
     if not label_map:
         return
     from_header = get_header(message, "From")
-    if "hdfcbank" not in from_header.lower():
+    if not find_bank(from_header):
         return
 
     subject = get_header(message, "Subject")
@@ -730,14 +894,14 @@ def label_backfill(config: Config) -> int:
         if not thread_id:
             continue
         for message in get_thread_messages(config, thread_id):
-            if "hdfcbank" not in get_header(message, "From").lower():
+            if not find_bank(get_header(message, "From")):
                 continue
             scanned += 1
             apply_bank_label(config, message, label_map, counters)
 
     window = since or f"newer_than:{config.lookback_days}d"
     print(
-        f"Backfill window: {window} | Scanned HDFC mails: {scanned} | "
+        f"Backfill window: {window} | Scanned bank mails: {scanned} | "
         f"Labelled credit: {counters['credit']}, debit: {counters['debit']}"
         f"{' (dry-run)' if config.dry_run else ''}"
     )
@@ -1110,7 +1274,7 @@ def scan_unparsed(config: Config) -> int:
             if not message_id:
                 continue
             from_h = get_header(message, "From")
-            if "hdfcbank" not in from_h.lower():
+            if not find_bank(from_h):
                 continue
             scanned += 1
             if parse_transaction(message):
@@ -1446,10 +1610,10 @@ def main() -> int:
                     print(f"[PARSED] {message_id} | {parsed.get('mode')} | Rs.{parsed.get('amount')} | {parsed.get('merchant_or_payee')}")
                 continue
 
-            if "hdfcbank" not in from_h.lower():
+            if not find_bank(from_h):
                 newly_seen_ids.add(message_id)
                 if args.debug:
-                    print(f"[SKIPPED non-HDFC] {message_id} from={from_h[:60]}")
+                    print(f"[SKIPPED non-bank] {message_id} from={from_h[:60]}")
                 continue
 
             # Every HDFC mail we could not turn into a transaction is logged
