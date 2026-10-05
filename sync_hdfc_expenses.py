@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync HDFC credit card and UPI expenses from Gmail to Google Sheets using gog."""
+"""Sync bank expenses from Gmail to Google Sheets using gog or gws."""
 
 from __future__ import annotations
 
@@ -16,6 +16,8 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
+
+from google_workspace_cli import run_gws_operation, validate_google_cli
 
 
 DEFAULT_STATE_FILE = ".hdfc_sync_state.json"
@@ -113,6 +115,7 @@ CATEGORY_RULES: List[tuple] = [
         "saurav ventures", "dotpe",
         "thayilpattiyin krishna pannai paal", "sugarcane juice",
         "aduthurai seetharama",
+        "suraj lama momos", "nutcracker", "sandwizz",
     ]),
     ("Transport", [
         "redbus", "rapido", "uber", "ola", "metro", "bmtc", "bus",
@@ -252,6 +255,10 @@ class Config:
     health_file: Path
     since: Optional[str]
     dry_run: bool
+    google_cli: str = "gog"
+
+    def run_google_cli(self, args: List[str]) -> Dict[str, Any]:
+        return run_google_cli(args, self.gog_account, self.google_cli)
 
 
 def load_dotenv(path: Path) -> None:
@@ -302,8 +309,9 @@ def _find_omarchy_notification_send() -> Optional[str]:
 def notify_gog_auth_issue(
     gog_account: Optional[str],
     detail: str,
+    cli: str = "gog",
 ) -> None:
-    """Fire an Omarchy desktop notification when gog reports an auth failure."""
+    """Send a desktop notification when the selected CLI reports an auth failure."""
     global _gog_auth_notified
     if _gog_auth_notified:
         return
@@ -313,10 +321,8 @@ def notify_gog_auth_issue(
     snippet = " ".join(detail.split())
     if len(snippet) > 180:
         snippet = snippet[:177] + "..."
-    body = (
-        f"Gmail/Sheets OAuth needs re-auth for {account}. "
-        f"Run: gog auth add {account}"
-    )
+    recovery = f"gog auth add {account}" if cli == "gog" else "gws auth login -s gmail,sheets"
+    body = f"Gmail/Sheets OAuth needs re-auth. Run: {recovery}"
     if snippet:
         body = f"{body}\n{snippet}"
 
@@ -329,7 +335,7 @@ def notify_gog_auth_issue(
                 [
                     omarchy,
                     "󰌾",
-                    "gog auth expired",
+                    f"{cli} auth expired",
                     body,
                     "-u",
                     "critical",
@@ -351,7 +357,7 @@ def notify_gog_auth_issue(
                     "--urgency=critical",
                     "--icon=dialog-error",
                     "--app-name=HDFC Sync",
-                    "gog auth expired",
+                    f"{cli} auth expired",
                     body,
                 ],
                 env=env,
@@ -390,6 +396,21 @@ def run_gog(args: List[str], gog_account: Optional[str]) -> Dict[str, Any]:
         raise RuntimeError(
             f"Invalid JSON from gog: {exc}\nOutput: {proc.stdout}"
         ) from exc
+
+
+def run_google_cli(
+    args: List[str], gog_account: Optional[str], cli: str = "gog"
+) -> Dict[str, Any]:
+    """Select a Google CLI without changing the shared sync state or history."""
+    validate_google_cli(cli)
+    if cli == "gog":
+        return run_gog(args, gog_account)
+    try:
+        return run_gws_operation(args)
+    except RuntimeError as exc:
+        if _is_gog_auth_error(str(exc)):
+            notify_gog_auth_issue(None, str(exc), cli="gws")
+        raise
 
 
 def load_state(path: Path) -> Dict[str, Any]:
@@ -793,12 +814,12 @@ def search_threads(
             if term not in terms:
                 terms.append(term)
     query = f"({senders}) ({' OR '.join(terms)}) {window}"
-    payload = run_gog(["gmail", "search", query, "--max", "1000"], config.gog_account)
+    payload = config.run_google_cli(["gmail", "search", query, "--max", "1000"])
     return payload.get("threads") or []
 
 
 def get_thread_messages(config: Config, thread_id: str) -> List[Dict[str, Any]]:
-    payload = run_gog(["gmail", "thread", "get", thread_id], config.gog_account)
+    payload = config.run_google_cli(["gmail", "thread", "get", thread_id])
     return payload.get("thread", {}).get("messages", [])
 
 
@@ -809,7 +830,7 @@ def get_label_map(config: Config) -> Dict[str, str]:
     every mail as already-labelled) while the rest of the sync continues.
     """
     try:
-        payload = run_gog(["gmail", "labels", "list"], config.gog_account)
+        payload = config.run_google_cli(["gmail", "labels", "list"])
     except RuntimeError as exc:
         print(f"  (label lookup failed, skipping auto-tag: {exc})", file=sys.stderr)
         return {}
@@ -864,9 +885,9 @@ def apply_bank_label(
         return
 
     try:
-        run_gog(
-            ["gmail", "messages", "modify", message_id, "--add", target],
-            config.gog_account,
+        config.run_google_cli(
+            ["gmail", "messages", "modify", message_id, "--add",
+             target_id if config.google_cli == "gws" else target],
         )
     except RuntimeError as exc:
         print(f"  (label modify failed for {message_id}: {exc})", file=sys.stderr)
@@ -916,15 +937,11 @@ def ensure_sheet(config: Config, state: Dict[str, Any]) -> str:
     if config.dry_run:
         return "DRY_RUN_SPREADSHEET_ID"
 
-    created = run_gog(
+    created = config.run_google_cli(
         [
-            "sheets",
-            "create",
-            config.spreadsheet_title,
-            "--sheets",
-            config.tab_name,
+            "sheets", "create", config.spreadsheet_title,
+            "--sheets", config.tab_name,
         ],
-        config.gog_account,
     )
     spreadsheet_id = find_spreadsheet_id(created)
     if not spreadsheet_id:
@@ -948,18 +965,11 @@ def ensure_sheet(config: Config, state: Dict[str, Any]) -> str:
         ]
     ]
 
-    run_gog(
+    config.run_google_cli(
         [
-            "sheets",
-            "update",
-            spreadsheet_id,
-            f"{config.tab_name}!A1:K1",
-            "--values-json",
-            json.dumps(headers),
-            "--input",
-            "USER_ENTERED",
+            "sheets", "update", spreadsheet_id, f"{config.tab_name}!A1:K1",
+            "--values-json", json.dumps(headers), "--input", "USER_ENTERED",
         ],
-        config.gog_account,
     )
 
     state["spreadsheet_id"] = spreadsheet_id
@@ -967,7 +977,7 @@ def ensure_sheet(config: Config, state: Dict[str, Any]) -> str:
 
 
 def resolve_tab_name(config: Config, spreadsheet_id: str) -> str:
-    metadata = run_gog(["sheets", "metadata", spreadsheet_id], config.gog_account)
+    metadata = config.run_google_cli(["sheets", "metadata", spreadsheet_id])
     tabs = []
     for sheet in metadata.get("sheets", []):
         title = sheet.get("properties", {}).get("title")
@@ -998,31 +1008,20 @@ def ensure_header_row(config: Config, spreadsheet_id: str, tab_name: str) -> Non
         ]
     ]
 
-    run_gog(
+    config.run_google_cli(
         [
-            "sheets",
-            "update",
-            spreadsheet_id,
-            f"{tab_name}!A1:K1",
-            "--values-json",
-            json.dumps(headers),
-            "--input",
-            "USER_ENTERED",
+            "sheets", "update", spreadsheet_id, f"{tab_name}!A1:K1",
+            "--values-json", json.dumps(headers), "--input", "USER_ENTERED",
         ],
-        config.gog_account,
     )
 
 
 def read_sheet_values(config: Config, spreadsheet_id: str, tab_name: str) -> List[List[str]]:
-    """Read all values from the sheet (header + data rows)."""
-    try:
-        payload = run_gog(
-            ["sheets", "get", spreadsheet_id, f"{tab_name}!A:K"],
-            config.gog_account,
-        )
-        return payload.get("values", [])
-    except RuntimeError:
-        return []
+    """Read sheet history; abort on failure so deduplication cannot be bypassed."""
+    payload = config.run_google_cli(
+        ["sheets", "get", spreadsheet_id, f"{tab_name}!A:K"],
+    )
+    return payload.get("values", [])
 
 
 TAGGING_TAB = "Tagging"
@@ -1030,9 +1029,8 @@ TAGGING_TAB = "Tagging"
 
 def read_tagging_tab(config: Config, spreadsheet_id: str) -> List[List[str]]:
     try:
-        payload = run_gog(
+        payload = config.run_google_cli(
             ["sheets", "get", spreadsheet_id, f"{TAGGING_TAB}!A:E"],
-            config.gog_account,
         )
         return payload.get("values", [])
     except RuntimeError:
@@ -1080,14 +1078,13 @@ def pull_tags_from_tagging(
 
     if updated and not config.dry_run:
         last = len(sheet_rows)
-        run_gog(
+        config.run_google_cli(
             [
                 "sheets", "update", spreadsheet_id,
                 f"{tab_name}!K2:K{last}",
                 "--values-json", json.dumps(new_col_k),
                 "--input", "USER_ENTERED",
             ],
-            config.gog_account,
         )
     return updated
 
@@ -1129,13 +1126,12 @@ def push_to_tagging(config: Config, spreadsheet_id: str, tab_name: str) -> int:
         return len(new_rows)
 
     try:
-        run_gog(
+        config.run_google_cli(
             [
                 "sheets", "append", spreadsheet_id, f"{TAGGING_TAB}!A1",
                 "--values-json", json.dumps(new_rows),
                 "--input", "USER_ENTERED",
             ],
-            config.gog_account,
         )
     except RuntimeError as exc:
         print(f"  (skipped Tagging append: {exc})", file=sys.stderr)
@@ -1186,14 +1182,13 @@ def write_transactions(
     if not new_rows:
         return
 
-    run_gog(
+    config.run_google_cli(
         [
             "sheets", "append", spreadsheet_id,
             f"{tab_name}!A1",
             "--values-json", json.dumps(new_rows),
             "--input", "USER_ENTERED",
         ],
-        config.gog_account,
     )
 
 
@@ -1231,14 +1226,13 @@ def retag_sheet(config: Config, force: bool = False) -> int:
             new_col_k.append([existing_tag])
 
     if updated and not config.dry_run:
-        run_gog(
+        config.run_google_cli(
             [
                 "sheets", "update", spreadsheet_id,
                 f"{tab_name}!K2:K{len(rows)}",
                 "--values-json", json.dumps(new_col_k),
                 "--input", "USER_ENTERED",
             ],
-            config.gog_account,
         )
 
     print(f"Re-tagged {updated} rows (of {len(rows) - 1} total).")
@@ -1466,6 +1460,9 @@ def build_config(args: argparse.Namespace) -> Config:
         health_file=health_path,
         since=getattr(args, "since", None) or None,
         dry_run=args.dry_run,
+        google_cli=validate_google_cli(
+            getattr(args, "cli", None) or os.getenv("GOOGLE_CLI", "gog")
+        ),
     )
 
 
@@ -1506,6 +1503,10 @@ def main() -> int:
         help="Tag every HDFC alert mail in the window with the Bank Credit/"
         "Debit Gmail label (skips already-labelled mail). No sheet/state writes. "
         "Honors --since and --dry-run.",
+    )
+    parser.add_argument(
+        "--cli", choices=["gog", "gws"],
+        help="Google CLI to use (default: GOOGLE_CLI or gog)",
     )
     args = parser.parse_args()
 
@@ -1568,10 +1569,10 @@ def main() -> int:
         if not config.dry_run:
             ensure_header_row(config, spreadsheet_id, tab_name)
             pulled_count = pull_tags_from_tagging(config, spreadsheet_id, tab_name)
-            existing_rows = read_sheet_values(config, spreadsheet_id, tab_name)
-            for row in existing_rows[1:]:
-                if len(row) > 7 and row[7].strip():
-                    processed_ids.add(row[7].strip())
+        existing_rows = read_sheet_values(config, spreadsheet_id, tab_name)
+        for row in existing_rows[1:]:
+            if len(row) > 7 and row[7].strip():
+                processed_ids.add(row[7].strip())
 
     label_map = get_label_map(config)
     label_counts: Counter = Counter()
@@ -1720,7 +1721,7 @@ def main() -> int:
         f"Search since: {search_since or f'newer_than:{config.lookback_days}d'} | "
         f"Scanned threads: {len(threads)} | Parsed new expenses: {len(transactions)} | "
         f"Unparsed expense candidates: {len(new_unparsed)} | "
-        f"Unparsed HDFC mails logged: {len(unparsed_debug)} | "
+        f"Unparsed bank mails logged: {len(unparsed_debug)} | "
         f"Labelled credit: {label_counts['credit']}, debit: {label_counts['debit']} | "
         f"Tagging: pulled {pulled_count} edits, pushed {pushed_count} rows | "
         f"Spreadsheet: {spreadsheet_id} | Tab: {tab_name}"

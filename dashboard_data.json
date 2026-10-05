@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-05-19T18:19:05.423589",
-  "transaction_count": 299,
+  "generated_at": "2026-10-05T11:33:25.465145",
+  "transaction_count": 959,
   "transactions": [
     {
       "date": "2026-05-06 20:30:46",
@@ -84,7 +84,7 @@
       "amount": 135.0,
       "mode": "upi",
       "merchant": "DIVYANSH S",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2026-05-02",
@@ -105,7 +105,7 @@
       "amount": 40.0,
       "mode": "upi",
       "merchant": "Master SUBASH MANIKANDAN",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2026-04-30 10:56:15",
@@ -224,7 +224,7 @@
       "amount": 150.0,
       "mode": "upi",
       "merchant": "SEETHAPATHI V",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2026-04-21",
@@ -245,21 +245,21 @@
       "amount": 95.0,
       "mode": "upi",
       "merchant": "P MADHU",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2026-04-19",
       "amount": 665.12,
       "mode": "upi",
       "merchant": "eruptacus245@okaxis",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2026-04-19",
       "amount": 106.0,
       "mode": "upi",
       "merchant": "Rodda Upendra",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2026-04-19",
@@ -280,14 +280,14 @@
       "amount": 91.0,
       "mode": "upi",
       "merchant": "RAMKUMAR V",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2026-04-18",
       "amount": 135.0,
       "mode": "upi",
       "merchant": "MAHADEVISBA",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2026-04-18",
@@ -301,14 +301,14 @@
       "amount": 550.0,
       "mode": "upi",
       "merchant": "LAIJU SUNNY",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2026-04-18",
       "amount": 310.0,
       "mode": "upi",
       "merchant": "D ANANDA",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2026-04-17 11:15:00",
@@ -385,7 +385,7 @@
       "amount": 3300.0,
       "mode": "upi",
       "merchant": "ASHA A",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-11-24",
@@ -455,7 +455,7 @@
       "amount": 156.0,
       "mode": "upi",
       "merchant": "Ms Marykumari Y",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-11-09",
@@ -518,7 +518,7 @@
       "amount": 3360.0,
       "mode": "upi",
       "merchant": "SRINIVASAN KANNAN",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-10-29",
@@ -546,14 +546,14 @@
       "amount": 30.0,
       "mode": "upi",
       "merchant": "ESWARI V",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-10-21",
       "amount": 700.0,
       "mode": "upi",
       "merchant": "Mr DHANUSH S",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-10-20",
@@ -574,7 +574,7 @@
       "amount": 413.0,
       "mode": "upi",
       "merchant": "anirbanhazra031102@okaxis",
-      "category": "Uncategorized"
+      "category": "Food"
     },
     {
       "date": "2025-10-20",
@@ -602,7 +602,7 @@
       "amount": 50.0,
       "mode": "upi",
       "merchant": "KARUNAKARA R",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-10-07",
@@ -630,7 +630,7 @@
       "amount": 700.0,
       "mode": "upi",
       "merchant": "ANTONY KINGS AS",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-10-02",
@@ -651,7 +651,7 @@
       "amount": 18.0,
       "mode": "upi",
       "merchant": "Mr GUNASEELAN KUMARAVEL",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-09-28",
@@ -665,7 +665,7 @@
       "amount": 212.0,
       "mode": "upi",
       "merchant": "ANIRBAN HAZRA",
-      "category": "Uncategorized"
+      "category": "Food"
     },
     {
       "date": "2025-09-26",
@@ -763,14 +763,14 @@
       "amount": 181.67,
       "mode": "upi",
       "merchant": "Master ADVAITH R1",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-09-22",
       "amount": 58.75,
       "mode": "upi",
       "merchant": "eruptacus245@okaxis",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-09-22",
@@ -798,7 +798,7 @@
       "amount": 87.0,
       "mode": "upi",
       "merchant": "SHIVARAJ",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-09-20",
@@ -819,14 +819,14 @@
       "amount": 241.0,
       "mode": "upi",
       "merchant": "ANIRBAN HAZRA",
-      "category": "Uncategorized"
+      "category": "Food"
     },
     {
       "date": "2025-09-17",
       "amount": 122.0,
       "mode": "upi",
       "merchant": "Master ADVAITH R1",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-09-17",
@@ -861,7 +861,7 @@
       "amount": 71.0,
       "mode": "upi",
       "merchant": "S REHAN KUMAR MALHOTRA",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-09-12",
@@ -889,14 +889,14 @@
       "amount": 137.29,
       "mode": "upi",
       "merchant": "VENKAT K UDITYA",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-09-12",
       "amount": 221.43,
       "mode": "upi",
       "merchant": "Master ADVAITH R1",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-09-12",
@@ -924,14 +924,14 @@
       "amount": 147.0,
       "mode": "upi",
       "merchant": "Prajwal K",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-09-13",
       "amount": 260.0,
       "mode": "upi",
       "merchant": "NAGESH V",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-09-11",
@@ -959,7 +959,7 @@
       "amount": 310.0,
       "mode": "upi",
       "merchant": "anirbanhazra031102@okaxis",
-      "category": "Uncategorized"
+      "category": "Food"
     },
     {
       "date": "2025-09-08",
@@ -1043,7 +1043,7 @@
       "amount": 256.6,
       "mode": "upi",
       "merchant": "deepakvishnu2003-1@okaxis",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-08-16",
@@ -1057,7 +1057,7 @@
       "amount": 860.0,
       "mode": "upi",
       "merchant": "anirbanhazra031102@okaxis",
-      "category": "Uncategorized"
+      "category": "Food"
     },
     {
       "date": "2025-08-16",
@@ -1092,7 +1092,7 @@
       "amount": 268.0,
       "mode": "upi",
       "merchant": "ANIRBAN HAZRA",
-      "category": "Uncategorized"
+      "category": "Food"
     },
     {
       "date": "2025-08-08",
@@ -1127,7 +1127,7 @@
       "amount": 40.0,
       "mode": "upi",
       "merchant": "SURIYANANDAN V",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-08-03",
@@ -1141,14 +1141,14 @@
       "amount": 56.0,
       "mode": "upi",
       "merchant": "M YAASH ASHWIN",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-08-03",
       "amount": 200.0,
       "mode": "upi",
       "merchant": "SUHITHA RENUKA SV",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-08-01",
@@ -1190,7 +1190,7 @@
       "amount": 319.84,
       "mode": "upi",
       "merchant": "KAVYAMALA S",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-07-21",
@@ -1204,14 +1204,14 @@
       "amount": 250.0,
       "mode": "upi",
       "merchant": "VARSHA DHARANI RAJAGOPALAN",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-07-10",
       "amount": 140.0,
       "mode": "upi",
       "merchant": "ADULA SIVAKUMAR",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-07-10",
@@ -1246,7 +1246,7 @@
       "amount": 200.0,
       "mode": "upi",
       "merchant": "KUMAR K",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-06-26",
@@ -1260,21 +1260,21 @@
       "amount": 24.0,
       "mode": "upi",
       "merchant": "PRAGATHEESH M",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-06-20",
       "amount": 36.0,
       "mode": "upi",
       "merchant": "PRAGATHEESH M",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-06-20",
       "amount": 46.0,
       "mode": "upi",
       "merchant": "SELVIN SANTHIYAGU",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-06-14",
@@ -1309,105 +1309,105 @@
       "amount": 50.0,
       "mode": "upi",
       "merchant": "KAMALA NARAYANAN",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-06-03",
       "amount": 59.9,
       "mode": "upi",
       "merchant": "VENKAT K UDITYA",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-06-03",
       "amount": 25.0,
       "mode": "upi",
       "merchant": "Dharanidharan SI",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-06-03",
       "amount": 175.45,
       "mode": "upi",
       "merchant": "VENKAT K UDITYA",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-06-03",
       "amount": 473.19,
       "mode": "upi",
       "merchant": "ESWAR VARUN S",
-      "category": "Uncategorized"
+      "category": "Entertainment"
     },
     {
       "date": "2025-06-03",
       "amount": 185.72,
       "mode": "upi",
       "merchant": "ESWAR VARUN S",
-      "category": "Uncategorized"
+      "category": "Entertainment"
     },
     {
       "date": "2025-06-03",
       "amount": 72.73,
       "mode": "upi",
       "merchant": "ESWAR VARUN S",
-      "category": "Uncategorized"
+      "category": "Entertainment"
     },
     {
       "date": "2025-06-03",
       "amount": 166.67,
       "mode": "upi",
       "merchant": "S Yuvanshankar",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-06-03",
       "amount": 135.0,
       "mode": "upi",
       "merchant": "S Yuvanshankar",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-06-03",
       "amount": 42.5,
       "mode": "upi",
       "merchant": "S Yuvanshankar",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-06-03",
       "amount": 10.0,
       "mode": "upi",
       "merchant": "Dharanidharan SI",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-06-03",
       "amount": 226.78,
       "mode": "upi",
       "merchant": "MRIDHULA SAISESHAN",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-06-03",
       "amount": 305.37,
       "mode": "upi",
       "merchant": "MRIDHULA SAISESHAN",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-06-03",
       "amount": 18.19,
       "mode": "upi",
       "merchant": "SUHITHA RENUKA SV",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-06-03",
       "amount": 20.0,
       "mode": "upi",
       "merchant": "SUHITHA RENUKA SV",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-06-03",
@@ -1428,14 +1428,14 @@
       "amount": 212.8,
       "mode": "upi",
       "merchant": "ESWAR VARUN S",
-      "category": "Uncategorized"
+      "category": "Entertainment"
     },
     {
       "date": "2025-06-02",
       "amount": 212.8,
       "mode": "upi",
       "merchant": "NIRANJAN S",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-06-02",
@@ -1477,7 +1477,7 @@
       "amount": 4242.0,
       "mode": "upi",
       "merchant": "ESWAR VARUN S",
-      "category": "Uncategorized"
+      "category": "Entertainment"
     },
     {
       "date": "2025-06-01",
@@ -1505,14 +1505,14 @@
       "amount": 20.0,
       "mode": "upi",
       "merchant": "SELVIN SANTHIYAGU",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-05-26",
       "amount": 110.0,
       "mode": "upi",
       "merchant": "SELVIN SANTHIYAGU",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-05-26",
@@ -1533,7 +1533,7 @@
       "amount": 30.0,
       "mode": "upi",
       "merchant": "SELVIN SANTHIYAGU",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-05-24",
@@ -1554,7 +1554,7 @@
       "amount": 19999.0,
       "mode": "credit_card",
       "merchant": "",
-      "category": "Uncategorized"
+      "category": "Credit Card Payment"
     },
     {
       "date": "2025-05-14",
@@ -1589,35 +1589,35 @@
       "amount": 240.0,
       "mode": "upi",
       "merchant": "Mrs R NEELAVENI",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-05-08",
       "amount": 100.0,
       "mode": "upi",
       "merchant": "Mrs R NEELAVENI",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-05-07",
       "amount": 113.0,
       "mode": "upi",
       "merchant": "KAMALA NARAYANAN",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-05-05",
       "amount": 46.0,
       "mode": "upi",
       "merchant": "MARIYA ALWIN D",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-05-03",
       "amount": 46.0,
       "mode": "upi",
       "merchant": "K DHASARATHAN",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-05-03",
@@ -1659,7 +1659,7 @@
       "amount": 48.0,
       "mode": "upi",
       "merchant": "B KOKILAMANI",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2025-04-25",
@@ -1722,7 +1722,7 @@
       "amount": 80.0,
       "mode": "upi",
       "merchant": "ELAYARAAJA ELECTRONICS",
-      "category": "Uncategorized"
+      "category": "Shopping"
     },
     {
       "date": "2026-05-17",
@@ -1736,7 +1736,7 @@
       "amount": 150.0,
       "mode": "upi",
       "merchant": "MURUGAN AGENCY",
-      "category": "Uncategorized"
+      "category": "Fuel"
     },
     {
       "date": "2026-05-16",
@@ -1785,14 +1785,14 @@
       "amount": 25.0,
       "mode": "upi",
       "merchant": "Hariharan Ganesh S",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2026-05-10",
       "amount": 125.0,
       "mode": "upi",
       "merchant": "SUGARCANE JUICE",
-      "category": "Uncategorized"
+      "category": "Food"
     },
     {
       "date": "2026-05-09",
@@ -1834,56 +1834,56 @@
       "amount": 70.0,
       "mode": "upi",
       "merchant": "MANIKANDAN KUMAR",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2026-04-09 12:05:14",
       "amount": 2885.87,
       "mode": "credit_card",
       "merchant": "NAME DOT STORE INC",
-      "category": "Uncategorized"
+      "category": "Business"
     },
     {
       "date": "2026-04-05",
       "amount": 265.0,
       "mode": "upi",
       "merchant": "PRAVIN SUPER STORE",
-      "category": "Uncategorized"
+      "category": "Groceries"
     },
     {
       "date": "2026-04-05 09:02:08",
       "amount": 2000.0,
       "mode": "credit_card",
       "merchant": "VEL ENTERPRISES",
-      "category": "Uncategorized"
+      "category": "Shopping"
     },
     {
       "date": "2026-04-03 16:26:51",
       "amount": 936.96,
       "mode": "credit_card",
       "merchant": "NEXMO",
-      "category": "Uncategorized"
+      "category": "Business"
     },
     {
       "date": "2026-04-02 20:15:20",
       "amount": 8260.0,
       "mode": "credit_card",
       "merchant": "RAZ*Interakt",
-      "category": "Uncategorized"
+      "category": "Business"
     },
     {
       "date": "2026-03-31",
       "amount": 464.5,
       "mode": "upi",
       "merchant": "Anomaly",
-      "category": "Uncategorized"
+      "category": "Subscriptions"
     },
     {
       "date": "2026-03-29",
       "amount": 140.0,
       "mode": "upi",
       "merchant": "KEERTHIGA",
-      "category": "Uncategorized"
+      "category": "Personal Transfer"
     },
     {
       "date": "2026-03-21",
@@ -2094,284 +2094,5107 @@
       "mode": "upi",
       "merchant": "SRI MATHA VAIBHAVA",
       "category": "Food"
+    },
+    {
+      "date": "2026-02-17",
+      "amount": 154.0,
+      "mode": "upi",
+      "merchant": "BISTRO",
+      "category": "Food"
+    },
+    {
+      "date": "2026-02-17",
+      "amount": 1000.0,
+      "mode": "upi",
+      "merchant": "COREQUEST TECHNOLOGIES PRIVATE LIMITED",
+      "category": "Subscriptions"
+    },
+    {
+      "date": "2026-02-17",
+      "amount": 253.0,
+      "mode": "upi",
+      "merchant": "BISTRO",
+      "category": "Food"
+    },
+    {
+      "date": "2026-02-17",
+      "amount": 902.0,
+      "mode": "upi",
+      "merchant": "redbus",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-02-17",
+      "amount": 40.0,
+      "mode": "upi",
+      "merchant": "BHARATH E",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-02-14",
+      "amount": 130.0,
+      "mode": "upi",
+      "merchant": "fidusachatesvit@okaxis",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-02-09",
+      "amount": 212.0,
+      "mode": "upi",
+      "merchant": "Bistro",
+      "category": "Food"
+    },
+    {
+      "date": "2026-01-30",
+      "amount": 105.0,
+      "mode": "upi",
+      "merchant": "NABEEL M",
+      "category": "Food"
+    },
+    {
+      "date": "2026-01-28",
+      "amount": 450.0,
+      "mode": "upi",
+      "merchant": "SAIRAM B",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-28",
+      "amount": 440.0,
+      "mode": "upi",
+      "merchant": "Nitheesh Bharadwaj S",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-28",
+      "amount": 107.5,
+      "mode": "upi",
+      "merchant": "NADIMPALLI NITYA RAJI",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-28",
+      "amount": 54.0,
+      "mode": "upi",
+      "merchant": "M PRASANNA VENKATESH",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-25",
+      "amount": 225.0,
+      "mode": "upi",
+      "merchant": "Avneesh Kumar",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-25",
+      "amount": 249.0,
+      "mode": "upi",
+      "merchant": "Bistro",
+      "category": "Food"
+    },
+    {
+      "date": "2026-01-24",
+      "amount": 4900.0,
+      "mode": "upi",
+      "merchant": "MINETECH IT SOLUTIONS",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-01-24",
+      "amount": 407.0,
+      "mode": "upi",
+      "merchant": "BISTRO",
+      "category": "Food"
+    },
+    {
+      "date": "2026-01-24",
+      "amount": 1000.0,
+      "mode": "upi",
+      "merchant": "Vishal S",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-23",
+      "amount": 36.03,
+      "mode": "upi",
+      "merchant": "Amazon Pay",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-01-21",
+      "amount": 100.0,
+      "mode": "upi",
+      "merchant": "INDIRAMANI SINGH",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-21",
+      "amount": 353.0,
+      "mode": "upi",
+      "merchant": "BISTRO",
+      "category": "Food"
+    },
+    {
+      "date": "2026-01-19",
+      "amount": 140.0,
+      "mode": "upi",
+      "merchant": "NITHYA R",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-19",
+      "amount": 175.0,
+      "mode": "upi",
+      "merchant": "MD SAJJAD",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-19",
+      "amount": 135.5,
+      "mode": "upi",
+      "merchant": "Avish Vijay Shetty",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-20",
+      "amount": 7500.0,
+      "mode": "upi",
+      "merchant": "DEEPAK PRAKASH",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-20",
+      "amount": 175.0,
+      "mode": "upi",
+      "merchant": "Avneesh Kumar",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-20",
+      "amount": 267.0,
+      "mode": "upi",
+      "merchant": "Krishna Gowda",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-01-20",
+      "amount": 231.5,
+      "mode": "upi",
+      "merchant": "M PRASANNA VENKATESH",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-20",
+      "amount": 567.0,
+      "mode": "upi",
+      "merchant": "kavyamala.sakthi-3@okaxis",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-15",
+      "amount": 12.0,
+      "mode": "upi",
+      "merchant": "PS PANCHAMI",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-01-16",
+      "amount": 200.0,
+      "mode": "upi",
+      "merchant": "TheFarmer",
+      "category": "Subscriptions"
+    },
+    {
+      "date": "2026-01-16",
+      "amount": 75.0,
+      "mode": "upi",
+      "merchant": "New Udupi Navarasa",
+      "category": "Food"
+    },
+    {
+      "date": "2026-01-16",
+      "amount": 76.0,
+      "mode": "upi",
+      "merchant": "Naturals HSR Layout",
+      "category": "Grooming"
+    },
+    {
+      "date": "2026-01-17",
+      "amount": 156.0,
+      "mode": "upi",
+      "merchant": "SHRIDHAR PENTA",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-17",
+      "amount": 100.0,
+      "mode": "upi",
+      "merchant": "K CHIRANJIVI",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-17",
+      "amount": 325.0,
+      "mode": "upi",
+      "merchant": "MANAS KUMAR DAS",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-01-17",
+      "amount": 284.0,
+      "mode": "upi",
+      "merchant": "SUNDAR",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-17",
+      "amount": 189.0,
+      "mode": "upi",
+      "merchant": "TERA BITES",
+      "category": "Food"
+    },
+    {
+      "date": "2026-01-14",
+      "amount": 160.0,
+      "mode": "upi",
+      "merchant": "MD SAJJAD",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-13",
+      "amount": 165.0,
+      "mode": "upi",
+      "merchant": "IndiCafe AMR Tech Park C2",
+      "category": "Food"
+    },
+    {
+      "date": "2026-01-13",
+      "amount": 68.83,
+      "mode": "upi",
+      "merchant": "KPN FARM FRESH",
+      "category": "Groceries"
+    },
+    {
+      "date": "2026-01-13",
+      "amount": 160.0,
+      "mode": "upi",
+      "merchant": "The food plaza",
+      "category": "Food"
+    },
+    {
+      "date": "2026-01-10",
+      "amount": 60.0,
+      "mode": "upi",
+      "merchant": "Nitheesh Bharadwaj S",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-09",
+      "amount": 7500.0,
+      "mode": "upi",
+      "merchant": "DEEPAK PRAKASH",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-09",
+      "amount": 1.0,
+      "mode": "upi",
+      "merchant": "Priyanshu Partha Mazumdar",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-09",
+      "amount": 120.0,
+      "mode": "upi",
+      "merchant": "Avneesh Kumar",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-09",
+      "amount": 105.0,
+      "mode": "upi",
+      "merchant": "SADATH",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-07",
+      "amount": 60.04,
+      "mode": "upi",
+      "merchant": "KPN FARM FRESH",
+      "category": "Groceries"
+    },
+    {
+      "date": "2026-01-07",
+      "amount": 90.0,
+      "mode": "upi",
+      "merchant": "The food plaza",
+      "category": "Food"
+    },
+    {
+      "date": "2026-01-04",
+      "amount": 202.0,
+      "mode": "upi",
+      "merchant": "Mr Arokia Lurthu Xavier Michael",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-03",
+      "amount": 184.78,
+      "mode": "upi",
+      "merchant": "ACHYUT NARAYAN H",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-01-03",
+      "amount": 45.0,
+      "mode": "upi",
+      "merchant": "SELVIN STORE",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-01-03",
+      "amount": 60.0,
+      "mode": "upi",
+      "merchant": "SELVIN STORE",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-01-03",
+      "amount": 20.0,
+      "mode": "upi",
+      "merchant": "SELVIN STORE",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-01-03",
+      "amount": 23.0,
+      "mode": "upi",
+      "merchant": "NEELS SUPER MARKET",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-01-02",
+      "amount": 50.0,
+      "mode": "upi",
+      "merchant": "MOHD ARSHAD",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-01-02",
+      "amount": 36.0,
+      "mode": "upi",
+      "merchant": "SELVIN STORE",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-01-02",
+      "amount": 13000.0,
+      "mode": "upi",
+      "merchant": "SANDHYA PG",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2025-12-30",
+      "amount": 25.0,
+      "mode": "upi",
+      "merchant": "NELLAI KARUPATTI COFFEE",
+      "category": "Food"
+    },
+    {
+      "date": "2025-12-30",
+      "amount": 115.0,
+      "mode": "upi",
+      "merchant": "Lemon Tree",
+      "category": "Food"
+    },
+    {
+      "date": "2025-12-28",
+      "amount": 20.0,
+      "mode": "upi",
+      "merchant": "Lemon Tree",
+      "category": "Food"
+    },
+    {
+      "date": "2025-12-28",
+      "amount": 1.0,
+      "mode": "upi",
+      "merchant": "ZOMATO LIMITED",
+      "category": "Food"
+    },
+    {
+      "date": "2025-12-28",
+      "amount": 1075.87,
+      "mode": "upi",
+      "merchant": "ACHYUT NARAYAN H",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2025-12-28",
+      "amount": 200.5,
+      "mode": "upi",
+      "merchant": "Hariharan Ganesh S",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2025-12-28",
+      "amount": 140.5,
+      "mode": "upi",
+      "merchant": "SHIVANI BALASUBRAMANIAN",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2025-12-28",
+      "amount": 79.02,
+      "mode": "upi",
+      "merchant": "TARUN B",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2025-12-25",
+      "amount": 50.0,
+      "mode": "upi",
+      "merchant": "NEELS SUPER MARKET",
+      "category": "Shopping"
+    },
+    {
+      "date": "2025-12-24",
+      "amount": 1900.0,
+      "mode": "upi",
+      "merchant": "Avish Vijay Shetty",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2025-12-24",
+      "amount": 220.0,
+      "mode": "upi",
+      "merchant": "NABEEL M",
+      "category": "Food"
+    },
+    {
+      "date": "2025-12-21",
+      "amount": 140.0,
+      "mode": "upi",
+      "merchant": "Master ADVAITH R1",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2025-12-21",
+      "amount": 111.0,
+      "mode": "upi",
+      "merchant": "KPN FARM FRESH",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-12-21",
+      "amount": 109.0,
+      "mode": "upi",
+      "merchant": "KPN FARM FRESH",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-12-22",
+      "amount": 143.0,
+      "mode": "upi",
+      "merchant": "ANBUSELVAN A",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-12-19",
+      "amount": 100.0,
+      "mode": "upi",
+      "merchant": "IndiCafe AMR Tech Park C2",
+      "category": "Food"
+    },
+    {
+      "date": "2025-12-19",
+      "amount": 95.0,
+      "mode": "upi",
+      "merchant": "IndiCafe AMR Tech Park C2",
+      "category": "Food"
+    },
+    {
+      "date": "2025-12-18",
+      "amount": 70.0,
+      "mode": "upi",
+      "merchant": "IndiCafe AMR Tech Park C2",
+      "category": "Food"
+    },
+    {
+      "date": "2025-12-18",
+      "amount": 45.0,
+      "mode": "upi",
+      "merchant": "Avneesh Kumar",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2025-12-18",
+      "amount": 116.5,
+      "mode": "upi",
+      "merchant": "KPN FARM FRESH",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-12-17",
+      "amount": 45.0,
+      "mode": "upi",
+      "merchant": "Avneesh Kumar",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2025-12-17",
+      "amount": 140.0,
+      "mode": "upi",
+      "merchant": "The food plaza",
+      "category": "Food"
+    },
+    {
+      "date": "2025-12-17",
+      "amount": 117.0,
+      "mode": "upi",
+      "merchant": "SURESH B",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2025-12-16",
+      "amount": 53.85,
+      "mode": "upi",
+      "merchant": "ANIRUDH RAMAN",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2025-12-16",
+      "amount": 201.0,
+      "mode": "upi",
+      "merchant": "BISTRO",
+      "category": "Food"
+    },
+    {
+      "date": "2025-12-15",
+      "amount": 80.0,
+      "mode": "upi",
+      "merchant": "The food plaza",
+      "category": "Food"
+    },
+    {
+      "date": "2025-12-12",
+      "amount": 60.0,
+      "mode": "upi",
+      "merchant": "THE THALAKAAVERI CAFEE",
+      "category": "Food"
+    },
+    {
+      "date": "2025-12-12",
+      "amount": 93.0,
+      "mode": "upi",
+      "merchant": "ARBAZ SR",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2025-12-11",
+      "amount": 27.0,
+      "mode": "upi",
+      "merchant": "Vendolite 4",
+      "category": "Shopping"
+    },
+    {
+      "date": "2025-12-11",
+      "amount": 70.0,
+      "mode": "upi",
+      "merchant": "IndiCafe AMR Tech Park C2",
+      "category": "Food"
+    },
+    {
+      "date": "2025-12-11",
+      "amount": 18.0,
+      "mode": "upi",
+      "merchant": "Vendolite 4",
+      "category": "Shopping"
+    },
+    {
+      "date": "2025-12-10",
+      "amount": 36.37,
+      "mode": "upi",
+      "merchant": "ANIRUDH RAMAN",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2025-12-10",
+      "amount": 70.73,
+      "mode": "upi",
+      "merchant": "ANIRUDH RAMAN",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2025-12-10",
+      "amount": 74.47,
+      "mode": "upi",
+      "merchant": "DEEPAK VENKATESWARAN",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2025-12-10",
+      "amount": 120.0,
+      "mode": "upi",
+      "merchant": "IndiCafe AMR Tech Park C2",
+      "category": "Food"
+    },
+    {
+      "date": "2025-12-08",
+      "amount": 85.0,
+      "mode": "upi",
+      "merchant": "MY BAKE",
+      "category": "Food"
+    },
+    {
+      "date": "2025-12-07",
+      "amount": 140.0,
+      "mode": "upi",
+      "merchant": "Mr MOHAMMED SAFWAN",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2025-12-06",
+      "amount": 20000.0,
+      "mode": "upi",
+      "merchant": "6386834357@ptyes",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2025-12-05",
+      "amount": 100.0,
+      "mode": "upi",
+      "merchant": "ANIRUDH RAMAN",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2025-12-05",
+      "amount": 80.75,
+      "mode": "upi",
+      "merchant": "SAIRAM B",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2025-12-05",
+      "amount": 75.0,
+      "mode": "upi",
+      "merchant": "Mr Ramakrishnappa Prakash",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2025-12-05",
+      "amount": 80.0,
+      "mode": "upi",
+      "merchant": "MITHUN",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2025-12-04",
+      "amount": 19000.0,
+      "mode": "upi",
+      "merchant": "S VEL MURUGAN",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2025-12-04",
+      "amount": 13000.0,
+      "mode": "upi",
+      "merchant": "SANDHYA PG",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2025-11-30",
+      "amount": 45.54,
+      "mode": "upi",
+      "merchant": "KPN FARM FRESH",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-11-29",
+      "amount": 242.0,
+      "mode": "upi",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2025-11-29",
+      "amount": 60.0,
+      "mode": "upi",
+      "merchant": "GIRISH NAIK G",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2025-11-28",
+      "amount": 170.0,
+      "mode": "upi",
+      "merchant": "IndiCafe AMR Tech Park C2",
+      "category": "Food"
+    },
+    {
+      "date": "2026-05-19 20:07:00",
+      "amount": 606.0,
+      "mode": "credit_card",
+      "merchant": "EVERSUB INDIA PRIVATE",
+      "category": "Subscriptions"
+    },
+    {
+      "date": "2026-05-19",
+      "amount": 1.0,
+      "mode": "upi",
+      "merchant": "Anomaly",
+      "category": "Subscriptions"
+    },
+    {
+      "date": "2026-05-19",
+      "amount": 100.0,
+      "mode": "upi",
+      "merchant": "JafarVP",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-05-20 07:25:15",
+      "amount": 95.29,
+      "mode": "credit_card",
+      "merchant": "DIGITALOCEAN.COM",
+      "category": "Subscriptions"
+    },
+    {
+      "date": "2026-05-20",
+      "amount": 304.0,
+      "mode": "upi",
+      "merchant": "ZEPTO MARKETPLACE PRIVATE LIMITED",
+      "category": "Groceries"
+    },
+    {
+      "date": "2026-05-21",
+      "amount": 130.0,
+      "mode": "upi",
+      "merchant": "NEELS SUPER MARKET",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-05-21",
+      "amount": 60.0,
+      "mode": "upi",
+      "merchant": "Mr Eshwaran M",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-05-23 07:47:32",
+      "amount": 96.31,
+      "mode": "credit_card",
+      "merchant": "RENDER.COM",
+      "category": "Subscriptions"
+    },
+    {
+      "date": "2026-05-23 09:13:05",
+      "amount": 10747.0,
+      "mode": "credit_card",
+      "merchant": "Ing*GOIBIBO",
+      "category": "Travel"
+    },
+    {
+      "date": "2026-05-23",
+      "amount": 518.0,
+      "mode": "upi",
+      "merchant": "LE ATTI CAFE IDHU NAMMA SPOT PRIVATE LIMITED",
+      "category": "Food"
+    },
+    {
+      "date": "2026-05-24",
+      "amount": 42.0,
+      "mode": "upi",
+      "merchant": "KARTHIGAI SELVAN R",
+      "category": "Groceries"
+    },
+    {
+      "date": "2026-05-24",
+      "amount": 828.67,
+      "mode": "upi",
+      "merchant": "ACHYUT NARAYAN H",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-05-25",
+      "amount": 62.0,
+      "mode": "upi",
+      "merchant": "KARTHIGAI SELVAN R",
+      "category": "Groceries"
+    },
+    {
+      "date": "2026-05-25",
+      "amount": 5000.0,
+      "mode": "upi",
+      "merchant": "ANAND NARSAIAH C",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-05-30 08:12:09",
+      "amount": 1000.0,
+      "mode": "credit_card",
+      "merchant": "KR VENKADARAMAN",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-05-30 14:26:00",
+      "amount": 1300.0,
+      "mode": "credit_card",
+      "merchant": "HOTEL HOTEL AKSHAYAM",
+      "category": "Food"
+    },
+    {
+      "date": "2026-05-30",
+      "amount": 750.0,
+      "mode": "upi",
+      "merchant": "ADUTHURAI SEETHARAMA",
+      "category": "Food"
+    },
+    {
+      "date": "2026-05-30",
+      "amount": 100.0,
+      "mode": "upi",
+      "merchant": "MR RUDHAYA SANKAR",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-05-26",
+      "amount": 317.67,
+      "mode": "upi",
+      "merchant": "ACHYUT NARAYAN H",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-05-27",
+      "amount": 28.0,
+      "mode": "upi",
+      "merchant": "KARTHIGAI SELVAN R",
+      "category": "Groceries"
+    },
+    {
+      "date": "2026-05-27",
+      "amount": 183.0,
+      "mode": "upi",
+      "merchant": "NEELS SUPER MARKET",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-05-27",
+      "amount": 6.0,
+      "mode": "upi",
+      "merchant": "KARTHIGAI SELVAN R",
+      "category": "Groceries"
+    },
+    {
+      "date": "2026-05-27",
+      "amount": 322.0,
+      "mode": "upi",
+      "merchant": "NABEEL M",
+      "category": "Food"
+    },
+    {
+      "date": "2026-05-27",
+      "amount": 10000.0,
+      "mode": "upi",
+      "merchant": "Avneesh Kumar",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-06-01",
+      "amount": 60.0,
+      "mode": "upi",
+      "merchant": "Thayilpattiyin Krishna Pannai Paal",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-02",
+      "amount": 2000.0,
+      "mode": "credit_card",
+      "merchant": "SMT LINGAMMAL RAMARAJU",
+      "category": "Fuel"
+    },
+    {
+      "date": "2026-06-02",
+      "amount": 6.0,
+      "mode": "upi",
+      "merchant": "GURU TRADERS",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-06-02",
+      "amount": 75.0,
+      "mode": "upi",
+      "merchant": "UIDAI",
+      "category": "Misc"
+    },
+    {
+      "date": "2026-06-04 12:07:22",
+      "amount": 1000.0,
+      "mode": "credit_card",
+      "merchant": "VEL ENTERPRISES",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-06-04",
+      "amount": 35.0,
+      "mode": "upi",
+      "merchant": "Selvakumar Ezhumalai",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-06-05 06:13:21",
+      "amount": 1000.0,
+      "mode": "credit_card",
+      "merchant": "VEL ENTERPRISES",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-06-05",
+      "amount": 75.0,
+      "mode": "upi",
+      "merchant": "UIDAI",
+      "category": "Misc"
+    },
+    {
+      "date": "2026-06-05 12:14:00",
+      "amount": 151.0,
+      "mode": "credit_card",
+      "merchant": "UNAMACHERY ROAD KOLAPA",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-05",
+      "amount": 46.0,
+      "mode": "upi",
+      "merchant": "DHANUSU STORE",
+      "category": "Groceries"
+    },
+    {
+      "date": "2026-06-05",
+      "amount": 471.0,
+      "mode": "upi",
+      "merchant": "JafarVP",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-06-05",
+      "amount": 40.0,
+      "mode": "upi",
+      "merchant": "NEELS SUPER MARKET",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-06-06",
+      "amount": 265.0,
+      "mode": "upi",
+      "merchant": "NEELS SUPER MARKET",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-06-06",
+      "amount": 150.0,
+      "mode": "upi",
+      "merchant": "SUGARCANE JUICE",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-06",
+      "amount": 46.0,
+      "mode": "upi",
+      "merchant": "SELVIN STORE",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-06-06 23:16:30",
+      "amount": 192.53,
+      "mode": "credit_card",
+      "merchant": "RENDER.COM",
+      "category": "Misc"
+    },
+    {
+      "date": "2026-06-07",
+      "amount": 48.0,
+      "mode": "upi",
+      "merchant": "KARTHIGAI SELVAN R",
+      "category": "Groceries"
+    },
+    {
+      "date": "2026-06-10",
+      "amount": 33.0,
+      "mode": "upi",
+      "merchant": "Mr KIRAN",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-06-10",
+      "amount": 158.0,
+      "mode": "upi",
+      "merchant": "MOHAMMAD IRSHAD",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-06-10",
+      "amount": 218.0,
+      "mode": "upi",
+      "merchant": "SAWANT ABDUL REHMAN MOHD FAROOQUE",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-06-10",
+      "amount": 100.0,
+      "mode": "upi",
+      "merchant": "ISHAK MEHBOOB SHAIKH",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-06-11",
+      "amount": 323.0,
+      "mode": "upi",
+      "merchant": "SAGEER ALAM",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-06-11",
+      "amount": 176.0,
+      "mode": "upi",
+      "merchant": "ASHARAM SAMAR BAHADUR YADAV",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-06-11",
+      "amount": 258.0,
+      "mode": "upi",
+      "merchant": "VERMA ANJULA ASHOK",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-06-11",
+      "amount": 808.0,
+      "mode": "upi",
+      "merchant": "Cafe Coffee Day DEV CHAAYA BLDING HAJI ALI TARDEO MUMBAI",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-11",
+      "amount": 5000.0,
+      "mode": "upi",
+      "merchant": "TULIIP ENTERPRISE",
+      "category": "Rent"
+    },
+    {
+      "date": "2026-06-11",
+      "amount": 141.0,
+      "mode": "upi",
+      "merchant": "VISHAL RAMESH DIVECHA",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-06-11",
+      "amount": 44500.0,
+      "mode": "upi",
+      "merchant": "TULIIP ENTERPRISE",
+      "category": "Rent"
+    },
+    {
+      "date": "2026-06-11",
+      "amount": 40.0,
+      "mode": "upi",
+      "merchant": "Jai Mahalaxmi Store",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-06-09",
+      "amount": 487.0,
+      "mode": "upi",
+      "merchant": "SARATHKUMAR M",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-09",
+      "amount": 132.0,
+      "mode": "upi",
+      "merchant": "ASLAM KHAN",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-06-08",
+      "amount": 10.0,
+      "mode": "upi",
+      "merchant": "KATHIRVEL JANAKIRAMAN",
+      "category": "Groceries"
+    },
+    {
+      "date": "2026-06-08",
+      "amount": 36.0,
+      "mode": "upi",
+      "merchant": "SELVIN STORE",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-06-08",
+      "amount": 125.0,
+      "mode": "upi",
+      "merchant": "KARTHIGAI SELVAN R",
+      "category": "Groceries"
+    },
+    {
+      "date": "2026-06-08",
+      "amount": 2000.0,
+      "mode": "credit_card",
+      "merchant": "BALASUBRAMANIAN AUTO D",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-12",
+      "amount": 341.0,
+      "mode": "upi",
+      "merchant": "KANISHKA VEG RESTAUR",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-12",
+      "amount": 3297.0,
+      "mode": "upi",
+      "merchant": "FITPALATE HOSPITALITY PRIVATE LIMITED",
+      "category": "Medical"
+    },
+    {
+      "date": "2026-06-12",
+      "amount": 545.0,
+      "mode": "upi",
+      "merchant": "KARRA SAI SAVIT",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-12",
+      "amount": 318.91,
+      "mode": "upi",
+      "merchant": "Zomato",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-12",
+      "amount": 20.0,
+      "mode": "upi",
+      "merchant": "KANISHKA VEG RESTAUR",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-13 11:21:00",
+      "amount": 299.0,
+      "mode": "credit_card",
+      "merchant": "CAFE COFFEE DAY1130012",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-14 11:42:00",
+      "amount": 330.0,
+      "mode": "credit_card",
+      "merchant": "CAFE COFFEE DAY1130012",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-14",
+      "amount": 40.0,
+      "mode": "upi",
+      "merchant": "SHRAVANKUMAR GUPTA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-06-14",
+      "amount": 646.0,
+      "mode": "upi",
+      "merchant": "ZOMATO LIMITED",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-15 13:27:43",
+      "amount": 509.0,
+      "mode": "credit_card",
+      "merchant": "RADHE SHYAM",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-15",
+      "amount": 65.0,
+      "mode": "upi",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-15",
+      "amount": 87.0,
+      "mode": "upi",
+      "merchant": "MUBARAK ALI MOHD HUSSAIN",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-15 19:36:32",
+      "amount": 450.18,
+      "mode": "credit_card",
+      "merchant": "ZOMATO LTD",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-16",
+      "amount": 55.0,
+      "mode": "upi",
+      "merchant": "Just My Salad",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-16",
+      "amount": 100.0,
+      "mode": "upi",
+      "merchant": "Gurmit Kaur Seva Singh",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-16 17:51:00",
+      "amount": 331.0,
+      "mode": "credit_card",
+      "merchant": "CAFE COFFEE DAY1130012",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-16",
+      "amount": 179.0,
+      "mode": "upi",
+      "merchant": "MAHAVIR MEDICAL AND GENERAL STORES",
+      "category": "Medical"
+    },
+    {
+      "date": "2026-06-17",
+      "amount": 40.0,
+      "mode": "upi",
+      "merchant": "KUMAR BROS MED",
+      "category": "Medical"
+    },
+    {
+      "date": "2026-06-18",
+      "amount": 57.0,
+      "mode": "upi",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-20",
+      "amount": 35.0,
+      "mode": "upi",
+      "merchant": "KANISHKA VEG RESTAUR",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-21",
+      "amount": 40.0,
+      "mode": "upi",
+      "merchant": "KANISHKA VEG RESTAUR",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-20 10:29:00",
+      "amount": 331.0,
+      "mode": "credit_card",
+      "merchant": "CAFE COFFEE DAY1130012",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-20 16:33:00",
+      "amount": 330.93,
+      "mode": "credit_card",
+      "merchant": "WEBSHARE* PROXY PLN JU",
+      "category": "Misc"
+    },
+    {
+      "date": "2026-06-20",
+      "amount": 1160.0,
+      "mode": "credit_card",
+      "merchant": "CAFE COFFEE DAY1130012",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-19 06:07:39",
+      "amount": 2000.0,
+      "mode": "credit_card",
+      "merchant": "SOBANA AGENCIES",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-06-19 08:44:00",
+      "amount": 560.0,
+      "mode": "credit_card",
+      "merchant": "NAGERCOIL CATERING PRI",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-18",
+      "amount": 26995.5,
+      "mode": "credit_card",
+      "merchant": "RAZ*FITPALATE HOSPITAL",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-18",
+      "amount": 55.0,
+      "mode": "upi",
+      "merchant": "Missba Babban Khan",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-06-18",
+      "amount": 77.0,
+      "mode": "upi",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-18",
+      "amount": 25.0,
+      "mode": "upi",
+      "merchant": "KANISHKA VEG RESTAUR",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-18",
+      "amount": 1000.0,
+      "mode": "upi",
+      "merchant": "KARRA SAI SAVIT",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-06-19",
+      "amount": 73.0,
+      "mode": "upi",
+      "merchant": "RAJIV RAMKRISHNA NAIR",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-19",
+      "amount": 74.0,
+      "mode": "upi",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-19",
+      "amount": 229.0,
+      "mode": "upi",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-19",
+      "amount": 70.0,
+      "mode": "upi",
+      "merchant": "KANISHKA VEG RESTAUR",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-21",
+      "amount": 60.0,
+      "mode": "upi",
+      "merchant": "Vinod Kumar Kripashankar Rajak",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-21",
+      "amount": 50.0,
+      "mode": "upi",
+      "merchant": "MAHAVIR MEDICAL AND GENERAL STORES",
+      "category": "Medical"
+    },
+    {
+      "date": "2026-06-21",
+      "amount": 25.0,
+      "mode": "upi",
+      "merchant": "SANTOSH RAMNATH GUPT",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-06-21",
+      "amount": 375.11,
+      "mode": "upi",
+      "merchant": "Zomato",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-21",
+      "amount": 20.0,
+      "mode": "upi",
+      "merchant": "SHRAVANKUMAR GUPTA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-06-22",
+      "amount": 105.0,
+      "mode": "upi",
+      "merchant": "DHRUVAM NILESH PAREKH",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-22",
+      "amount": 345.0,
+      "mode": "upi",
+      "merchant": "ARYAN ANAND KAYANDE U/G VRUSHALI",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-22",
+      "amount": 510.08,
+      "mode": "upi",
+      "merchant": "Zomato8759546",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-23",
+      "amount": 169.0,
+      "mode": "upi",
+      "merchant": "Mr Mahesh Pandit",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-23 16:09:00",
+      "amount": 2000.0,
+      "mode": "credit_card",
+      "merchant": "MC AGENCIES PR497952",
+      "category": "Fuel"
+    },
+    {
+      "date": "2026-06-23",
+      "amount": 257.0,
+      "mode": "upi",
+      "merchant": "Aditya Mahendra Satpute",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-23",
+      "amount": 20.0,
+      "mode": "upi",
+      "merchant": "Mr VINOD PATIDAR",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-23",
+      "amount": 113.0,
+      "mode": "upi",
+      "merchant": "ABHISHEK PATHAK",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-24",
+      "amount": 176.0,
+      "mode": "upi",
+      "merchant": "RADHESHYAM C YADAV",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-24",
+      "amount": 55.0,
+      "mode": "upi",
+      "merchant": "Just My Salad",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-24",
+      "amount": 1000.0,
+      "mode": "upi",
+      "merchant": "KARRA SAI SAVIT",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-06-24",
+      "amount": 72.0,
+      "mode": "upi",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-24",
+      "amount": 70.0,
+      "mode": "upi",
+      "merchant": "SONI MONI PROVISION STORES",
+      "category": "Groceries"
+    },
+    {
+      "date": "2026-06-24",
+      "amount": 200.0,
+      "mode": "upi",
+      "merchant": "VITTHAL DINKAR KASHID",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-25",
+      "amount": 56.0,
+      "mode": "upi",
+      "merchant": "GORUMANTULA SURESH GANGARAM",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-25",
+      "amount": 81.0,
+      "mode": "upi",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-25",
+      "amount": 40.0,
+      "mode": "upi",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-26 09:48:00",
+      "amount": 656.0,
+      "mode": "credit_card",
+      "merchant": "CAFE COFFEE DAY1130012",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-25",
+      "amount": 40.0,
+      "mode": "upi",
+      "merchant": "SANTOSH RAMNATH GUPT",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-25",
+      "amount": 354.0,
+      "mode": "upi",
+      "merchant": "SHOBHENDRA KUMAR",
+      "category": "Groceries"
+    },
+    {
+      "date": "2026-06-25",
+      "amount": 437.58,
+      "mode": "upi",
+      "merchant": "ZOMATO",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-26",
+      "amount": 40.0,
+      "mode": "upi",
+      "merchant": "Vinod Kumar Kripashankar Rajak",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-26 14:20:55",
+      "amount": 609.0,
+      "mode": "credit_card",
+      "merchant": "GEETHAM VEG",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-06-26 14:29:10",
+      "amount": 610.0,
+      "mode": "credit_card",
+      "merchant": "GEETHAM VEG",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-06-26",
+      "amount": 4700.0,
+      "mode": "upi",
+      "merchant": "SHREE NIKHIL RAJ SUNDARA RAJAN",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-06-26",
+      "amount": 532.9,
+      "mode": "upi",
+      "merchant": "Zomato",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-26",
+      "amount": 20.0,
+      "mode": "upi",
+      "merchant": "SHRAVANKUMAR GUPTA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-06-26",
+      "amount": 242.0,
+      "mode": "upi",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-26",
+      "amount": 2.0,
+      "mode": "upi",
+      "merchant": "Google Play",
+      "category": "Subscriptions"
+    },
+    {
+      "date": "2026-06-26",
+      "amount": 40.0,
+      "mode": "upi",
+      "merchant": "SANTOSH RAMNATH GUPT",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-28",
+      "amount": 673.83,
+      "mode": "upi",
+      "merchant": "ZOMATO",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-28",
+      "amount": 1780.0,
+      "mode": "credit_card",
+      "merchant": "MEDCHAL SERVICE STATIO",
+      "category": "Fuel"
+    },
+    {
+      "date": "2026-06-28 09:33:00",
+      "amount": 567.0,
+      "mode": "credit_card",
+      "merchant": "CAFE COFFEE DAY1130012",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-27",
+      "amount": 39.0,
+      "mode": "upi",
+      "merchant": "SRUTI ENTERPRISE",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-06-27",
+      "amount": 443.58,
+      "mode": "upi",
+      "merchant": "ZOMATO LTD",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-27",
+      "amount": 178.5,
+      "mode": "upi",
+      "merchant": "Zomato",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-27",
+      "amount": 40.0,
+      "mode": "upi",
+      "merchant": "SANTOSH RAMNATH GUPT",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-27",
+      "amount": 3849.71,
+      "mode": "credit_card",
+      "merchant": "Hanu Vishvas Filling S",
+      "category": "Fuel"
+    },
+    {
+      "date": "2026-06-28",
+      "amount": 277.98,
+      "mode": "upi",
+      "merchant": "ZOMATO",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-29",
+      "amount": 2001.25,
+      "mode": "credit_card",
+      "merchant": "AUTOMOTIVE FUEL STATIO",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-29 12:50:48",
+      "amount": 436.0,
+      "mode": "credit_card",
+      "merchant": "RADHE SHYAM",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-29",
+      "amount": 55.0,
+      "mode": "upi",
+      "merchant": "Just My Salad",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-30",
+      "amount": 53.0,
+      "mode": "upi",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-06-30",
+      "amount": 170.0,
+      "mode": "upi",
+      "merchant": "POORNIMA RESTAURANT LOWER PAREL",
+      "category": "Food"
+    },
+    {
+      "date": "2026-06-30",
+      "amount": 71.0,
+      "mode": "upi",
+      "merchant": "MOHMMAD AJIM",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-06-30",
+      "amount": 248.0,
+      "mode": "upi",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-01",
+      "amount": 49.0,
+      "mode": "upi",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-07-01",
+      "amount": 40.0,
+      "mode": "upi",
+      "merchant": "SHRAVANKUMAR GUPTA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-01",
+      "amount": 195.0,
+      "mode": "upi",
+      "merchant": "KARRA SAI SAVIT",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-01",
+      "amount": 636.39,
+      "mode": "upi",
+      "merchant": "Zomato",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-02",
+      "amount": 120.0,
+      "mode": "upi",
+      "merchant": "SANTOSHKUMAR PANDHARIRAM JAISWAR",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-07-02",
+      "amount": 40.0,
+      "mode": "upi",
+      "merchant": "SHRAVANKUMAR GUPTA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-02",
+      "amount": 437.58,
+      "mode": "upi",
+      "merchant": "Zomato",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-03",
+      "amount": 134.0,
+      "mode": "upi",
+      "merchant": "Mr VIJAY KUMAR",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-07-03",
+      "amount": 40.0,
+      "mode": "upi",
+      "merchant": "SHRAVANKUMAR GUPTA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-03",
+      "amount": 10.0,
+      "mode": "upi",
+      "merchant": "SHRAVANKUMAR GUPTA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-03",
+      "amount": 149.0,
+      "mode": "upi",
+      "merchant": "TheFarmer",
+      "category": "Subscriptions"
+    },
+    {
+      "date": "2026-07-03",
+      "amount": 273.0,
+      "mode": "upi",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-04",
+      "amount": 340.0,
+      "mode": "upi",
+      "merchant": "Cafe Coffee Day DEV CHAAYA BLDING HAJI ALI TARDEO MUMBAI",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-04 19:40:43",
+      "amount": 928.23,
+      "mode": "credit_card",
+      "merchant": "ZOMATO",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-08 18:59:00",
+      "amount": 2399.0,
+      "mode": "credit_card",
+      "merchant": "ANTHROPIC* CLAUDE SUB",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-07 21:14:01",
+      "amount": 668.41,
+      "mode": "credit_card",
+      "merchant": "RENDER.COM",
+      "category": "Subscriptions"
+    },
+    {
+      "date": "2026-07-07",
+      "amount": 458.58,
+      "mode": "upi",
+      "merchant": "Zomato",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-07",
+      "amount": 43.0,
+      "mode": "upi",
+      "merchant": "AMIT GANGADHAR TALAKOKKULA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-07",
+      "amount": 40.0,
+      "mode": "upi",
+      "merchant": "SHRAVANKUMAR GUPTA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-07",
+      "amount": 40.0,
+      "mode": "upi",
+      "merchant": "Vinod Kumar Kripashankar Rajak",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-07-07",
+      "amount": 429.93,
+      "mode": "upi",
+      "merchant": "ZOMATO",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-08",
+      "amount": 46.0,
+      "mode": "upi",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-07-08",
+      "amount": 56.0,
+      "mode": "upi",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-07-08",
+      "amount": 40.0,
+      "mode": "upi",
+      "merchant": "SHRAVANKUMAR GUPTA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-08",
+      "amount": 33.33,
+      "mode": "upi",
+      "merchant": "ZOMATO LIMITED",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-09",
+      "amount": 46.0,
+      "mode": "upi",
+      "merchant": "MAHENDRA NAMDEV CHAVAN",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-09",
+      "amount": 60.0,
+      "mode": "upi",
+      "merchant": "Jai Mahalaxmi general stores",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-06",
+      "amount": 120.0,
+      "mode": "upi",
+      "merchant": "SANDIP KUMAR",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-06",
+      "amount": 260.4,
+      "mode": "upi",
+      "merchant": "Burger King",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-06",
+      "amount": 366.0,
+      "mode": "upi",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-06",
+      "amount": 589.0,
+      "mode": "upi",
+      "merchant": "Pass4Sure",
+      "category": "Subscriptions"
+    },
+    {
+      "date": "2026-07-05",
+      "amount": 65.0,
+      "mode": "upi",
+      "merchant": "Jai Mahalaxmi general stores",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-05",
+      "amount": 516.21,
+      "mode": "upi",
+      "merchant": "ZOMATO LIMITED",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-05",
+      "amount": 13500.0,
+      "mode": "upi",
+      "merchant": "tuliplivingsolutions-3@okaxis",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-05",
+      "amount": 340.0,
+      "mode": "upi",
+      "merchant": "Aditya Mahendra Satpute",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-05",
+      "amount": 2.0,
+      "mode": "upi",
+      "merchant": "Aditya Mahendra Satpute",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-05",
+      "amount": 200.0,
+      "mode": "upi",
+      "merchant": "Vinod Kumar Kripashankar Rajak",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-07-05 11:03:48",
+      "amount": 518.28,
+      "mode": "credit_card",
+      "merchant": "ZOMATO",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-09",
+      "amount": 112.0,
+      "mode": "upi",
+      "merchant": "KARRA SAI SAVIT",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-10",
+      "amount": 45.0,
+      "mode": "upi",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-07-10",
+      "amount": 95.0,
+      "mode": "upi",
+      "merchant": "KUMAR BROS MED",
+      "category": "Medical"
+    },
+    {
+      "date": "2026-07-11 10:30:23",
+      "amount": 175.42,
+      "mode": "credit_card",
+      "merchant": "RELIANCE FRESH",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-07-11 15:21:00",
+      "amount": 399.0,
+      "mode": "credit_card",
+      "merchant": "CAFE COFFEE DAY1130012",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-11",
+      "amount": 324.18,
+      "mode": "upi",
+      "merchant": "ZOMATO",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-11",
+      "amount": 94.0,
+      "mode": "upi",
+      "merchant": "9594132087@postbank",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-11",
+      "amount": 88.0,
+      "mode": "upi",
+      "merchant": "MD SAKUR",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-11",
+      "amount": 50.0,
+      "mode": "upi",
+      "merchant": "Jai Mahalaxmi general stores",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-11 22:48:54",
+      "amount": 2141.6,
+      "mode": "credit_card",
+      "merchant": "BOOKMYSHOW",
+      "category": "Entertainment"
+    },
+    {
+      "date": "2026-07-11",
+      "amount": 437.58,
+      "mode": "upi",
+      "merchant": "ZOMATO LIMITED",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-12 11:31:00",
+      "amount": 494.0,
+      "mode": "credit_card",
+      "merchant": "CAFE COFFEE DAY1130012",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-12 13:50:57",
+      "amount": 386.0,
+      "mode": "credit_card",
+      "merchant": "ICE CREAM WORKS",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-12",
+      "amount": 20.0,
+      "mode": "upi",
+      "merchant": "Kanishka veg restaurant 2",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-12",
+      "amount": 100.0,
+      "mode": "upi",
+      "merchant": "Vinod Kumar Kripashankar Rajak",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-07-12",
+      "amount": 31.0,
+      "mode": "upi",
+      "merchant": "SHAIKH AQSA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-12",
+      "amount": 6000.0,
+      "mode": "upi",
+      "merchant": "SHAZIA SOPARIWALA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-12",
+      "amount": 3000.0,
+      "mode": "upi",
+      "merchant": "tuliplivingsolutions-3@okaxis",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-13 18:29:00",
+      "amount": 2000.0,
+      "mode": "neft",
+      "merchant": "KARNEESHKAR V",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-13 18:28:00",
+      "amount": 100.0,
+      "mode": "imps",
+      "merchant": "KARNEESHKAR V",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-13 06:03:44",
+      "amount": 331.0,
+      "mode": "credit_card",
+      "merchant": "Cafe Cof",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-14 07:45:33",
+      "amount": 43.0,
+      "mode": "credit_card",
+      "merchant": "ROPPEN T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-14",
+      "amount": 348.17,
+      "mode": "upi",
+      "merchant": "KAVYAMALA S",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-07-14",
+      "amount": 500.0,
+      "mode": "upi",
+      "merchant": "Roppen Transportation Service Pvt Ltd",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-07-14",
+      "amount": 307.0,
+      "mode": "upi",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-14 07:01:07",
+      "amount": 150.0,
+      "mode": "credit_card",
+      "merchant": "KTea rol",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-14 07:22:22",
+      "amount": 73.0,
+      "mode": "credit_card",
+      "merchant": "ROPPEN T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-15",
+      "amount": 58.0,
+      "mode": "upi",
+      "merchant": "ARYAN ANAND KAYANDE U/G VRUSHALI",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-15",
+      "amount": 1.0,
+      "mode": "upi",
+      "merchant": "S VEL MURUGAN",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-07-15 07:08:06",
+      "amount": 230.0,
+      "mode": "credit_card",
+      "merchant": "SADAK CHAAP",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-16 05:53:55",
+      "amount": 62.0,
+      "mode": "credit_card",
+      "merchant": "ROPPEN T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-16",
+      "amount": 49.0,
+      "mode": "upi",
+      "merchant": "UMESH RAMBABU SHRIVASTAV",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-16",
+      "amount": 605.37,
+      "mode": "upi",
+      "merchant": "ZOMATO",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-18 10:33:22",
+      "amount": 992.0,
+      "mode": "credit_card",
+      "merchant": "THE NUTCRACKER",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-17",
+      "amount": 70.0,
+      "mode": "upi",
+      "merchant": "SANJAY MANU MAKWANA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-17",
+      "amount": 50.0,
+      "mode": "upi",
+      "merchant": "Jai Mahalaxmi general stores",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-17",
+      "amount": 420.0,
+      "mode": "upi",
+      "merchant": "SURAJ LAMA MOMOS",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-17",
+      "amount": 20.0,
+      "mode": "upi",
+      "merchant": "Indian Railways",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-18",
+      "amount": 120.0,
+      "mode": "upi",
+      "merchant": "ANAND KUMAR YADAV",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-16 22:22:00",
+      "amount": 766.0,
+      "mode": "credit_card",
+      "merchant": "MOCKINGBIRD CAFE BAR",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-16 07:42:11",
+      "amount": 1045.1,
+      "mode": "credit_card",
+      "merchant": "DISTRICT",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-17 07:45:59",
+      "amount": 50.0,
+      "mode": "credit_card",
+      "merchant": "ROPPEN T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-17 12:41:06",
+      "amount": 588.0,
+      "mode": "credit_card",
+      "merchant": "RADHE SHYAM",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-16",
+      "amount": 180.0,
+      "mode": "upi",
+      "merchant": "y6154921@okaxis",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-19 13:30:04",
+      "amount": 217.64,
+      "mode": "credit_card",
+      "merchant": "RELIANCE FRESH",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-07-19 12:12:04",
+      "amount": 184.0,
+      "mode": "credit_card",
+      "merchant": "SANDWIZZ",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-18",
+      "amount": 949.0,
+      "mode": "upi",
+      "merchant": "ROHIT LAXMAN PATIL",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-19 04:24:56",
+      "amount": 517.38,
+      "mode": "credit_card",
+      "merchant": "ZOMATO L",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-19",
+      "amount": 20.0,
+      "mode": "upi",
+      "merchant": "SHRAVANKUMAR GUPTA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-19 07:37:50",
+      "amount": 185.0,
+      "mode": "credit_card",
+      "merchant": "Cafe Cof",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-19 09:35:20",
+      "amount": 130.0,
+      "mode": "credit_card",
+      "merchant": "Ashok Ku",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-20 06:28:21",
+      "amount": 24.0,
+      "mode": "credit_card",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-07-20 08:10:55",
+      "amount": 47.0,
+      "mode": "credit_card",
+      "merchant": "ROPPEN T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-20 05:12:00",
+      "amount": 49.0,
+      "mode": "credit_card",
+      "merchant": "ROPPEN T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-20 05:12:42",
+      "amount": 50.0,
+      "mode": "credit_card",
+      "merchant": "Jai Maha",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-20",
+      "amount": 35.0,
+      "mode": "upi",
+      "merchant": "ABHAYRAJ KAMLAKANT M",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-20",
+      "amount": 386.4,
+      "mode": "upi",
+      "merchant": "EVERSUB INDIA PRIVATE LIMITED",
+      "category": "Subscriptions"
+    },
+    {
+      "date": "2026-07-21",
+      "amount": 40.0,
+      "mode": "upi",
+      "merchant": "TP GUPTA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-21 07:56:26",
+      "amount": 47.0,
+      "mode": "credit_card",
+      "merchant": "ROPPEN T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-21 05:50:02",
+      "amount": 324.0,
+      "mode": "credit_card",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-21 06:07:36",
+      "amount": 67.0,
+      "mode": "credit_card",
+      "merchant": "ROPPEN T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-21 07:20:25",
+      "amount": 160.0,
+      "mode": "credit_card",
+      "merchant": "Vinod Ku",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-21 20:37:00",
+      "amount": 10000.0,
+      "mode": "imps",
+      "merchant": "KARNEESHKAR V",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-22 07:59:24",
+      "amount": 46.0,
+      "mode": "credit_card",
+      "merchant": "ROPPEN T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-22 05:57:37",
+      "amount": 59.0,
+      "mode": "credit_card",
+      "merchant": "ROPPEN T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-22 06:00:44",
+      "amount": 437.58,
+      "mode": "credit_card",
+      "merchant": "ZOMATO L",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-23 07:53:44",
+      "amount": 45.0,
+      "mode": "credit_card",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-07-23",
+      "amount": 368.0,
+      "mode": "upi",
+      "merchant": "Aditya Mahendra Satpute",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-23",
+      "amount": 27.0,
+      "mode": "upi",
+      "merchant": "VINAYAK BABURAO SATAPE",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-23 05:24:34",
+      "amount": 72.0,
+      "mode": "credit_card",
+      "merchant": "ROPPEN T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-23 05:52:29",
+      "amount": 307.0,
+      "mode": "credit_card",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-23 09:11:55",
+      "amount": 12882.0,
+      "mode": "credit_card",
+      "merchant": "INDIGO",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-24",
+      "amount": 77.0,
+      "mode": "upi",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-07-24 07:50:50",
+      "amount": 47.0,
+      "mode": "credit_card",
+      "merchant": "ROPPEN T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-24",
+      "amount": 894.33,
+      "mode": "upi",
+      "merchant": "Zomato Media Private Limited",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-25",
+      "amount": 31.0,
+      "mode": "upi",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-07-25",
+      "amount": 31.0,
+      "mode": "upi",
+      "merchant": "SUHAIB AHMED ASHIF ANSARI",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-25",
+      "amount": 40.0,
+      "mode": "upi",
+      "merchant": "MUMBAI METRO RAIL CORPORATION LIMITED",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-07-25 07:22:00",
+      "amount": 50.0,
+      "mode": "credit_card",
+      "merchant": "Jai Maha",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-25",
+      "amount": 402.0,
+      "mode": "upi",
+      "merchant": "SUJIT SUNIL GAIKWAD",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-25",
+      "amount": 5.0,
+      "mode": "upi",
+      "merchant": "SUJIT SUNIL GAIKWAD",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-26 12:48:37",
+      "amount": 184.0,
+      "mode": "credit_card",
+      "merchant": "Cafe Cof",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-26 05:27:21",
+      "amount": 550.98,
+      "mode": "credit_card",
+      "merchant": "Zomato M",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-27 07:48:37",
+      "amount": 56.26,
+      "mode": "credit_card",
+      "merchant": "Just My",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-27 05:02:52",
+      "amount": 40.0,
+      "mode": "credit_card",
+      "merchant": "Vinod Ku",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-27 05:33:16",
+      "amount": 70.0,
+      "mode": "credit_card",
+      "merchant": "Jai Maha",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-27 08:31:28",
+      "amount": 320.0,
+      "mode": "credit_card",
+      "merchant": "Ashok Ku",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-28 12:30:00",
+      "amount": 749.0,
+      "mode": "credit_card",
+      "merchant": "ITEEHA HOSPITALITY AN",
+      "category": "Medical"
+    },
+    {
+      "date": "2026-07-28 05:31:03",
+      "amount": 150.0,
+      "mode": "credit_card",
+      "merchant": "KTea rol",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-28 06:10:32",
+      "amount": 20.0,
+      "mode": "credit_card",
+      "merchant": "Jai Maha",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-28 16:56:39",
+      "amount": 1000.0,
+      "mode": "credit_card",
+      "merchant": "RAIPUR FUELS",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-07-28 09:05:42",
+      "amount": 260.0,
+      "mode": "credit_card",
+      "merchant": "BLINKIT",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-29 06:55:32",
+      "amount": 10.0,
+      "mode": "credit_card",
+      "merchant": "MANSI TE",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-29 01:42:51",
+      "amount": 1982.0,
+      "mode": "credit_card",
+      "merchant": "EAZYDINE",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-29 07:05:09",
+      "amount": 40.0,
+      "mode": "credit_card",
+      "merchant": "Jai Maha",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-30 10:24:58",
+      "amount": 3000.0,
+      "mode": "credit_card",
+      "merchant": "RAIPUR FUELS",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-07-30",
+      "amount": 46.0,
+      "mode": "upi",
+      "merchant": "FAHIM SOHELAHMED KHAN",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-30 12:27:19",
+      "amount": 312.9,
+      "mode": "credit_card",
+      "merchant": "Burger K",
+      "category": "Food"
+    },
+    {
+      "date": "2026-07-30 05:13:10",
+      "amount": 59.0,
+      "mode": "credit_card",
+      "merchant": "ROPPEN T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-30 05:14:04",
+      "amount": 38.0,
+      "mode": "credit_card",
+      "merchant": "Jai Maha",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-30",
+      "amount": 26.0,
+      "mode": "upi",
+      "merchant": "Shree siddhivinayak tea",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-30 08:11:22",
+      "amount": 43.0,
+      "mode": "credit_card",
+      "merchant": "ROPPEN T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-31 04:29:41",
+      "amount": 321.0,
+      "mode": "credit_card",
+      "merchant": "ROPPEN T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-30",
+      "amount": 785.0,
+      "mode": "upi",
+      "merchant": "MORBIWALA SWEETS AND FARSAN MART",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-07-31 08:54:34",
+      "amount": 132.0,
+      "mode": "credit_card",
+      "merchant": "New Bhar",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-01",
+      "amount": 13500.0,
+      "mode": "upi",
+      "merchant": "tuliplivingsolutions-3@okaxis",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-01 19:25:00",
+      "amount": 14500.0,
+      "mode": "imps",
+      "merchant": "KARNEESHKAR V",
+      "category": "Rent"
+    },
+    {
+      "date": "2026-08-02 08:45:15",
+      "amount": 859.3,
+      "mode": "credit_card",
+      "merchant": "HUGGINGFACE",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-01",
+      "amount": 782.67,
+      "mode": "upi",
+      "merchant": "Aditya Mahendra Satpute",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-02 11:24:37",
+      "amount": 1279.0,
+      "mode": "credit_card",
+      "merchant": "NAIVEDYA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-03 03:54:40",
+      "amount": 401.0,
+      "mode": "credit_card",
+      "merchant": "INDIGO A",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-03 05:02:45",
+      "amount": 100.0,
+      "mode": "credit_card",
+      "merchant": "BEARD N",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-04",
+      "amount": 19764.23,
+      "mode": "upi",
+      "merchant": "Wint Wealth",
+      "category": "Investment"
+    },
+    {
+      "date": "2026-08-04 12:27:00",
+      "amount": 20000.0,
+      "mode": "imps",
+      "merchant": "KARNEESHKAR V",
+      "category": "Internal Transfer"
+    },
+    {
+      "date": "2026-08-04 07:43:53",
+      "amount": 55.0,
+      "mode": "credit_card",
+      "merchant": "ROPPEN T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-04 08:17:03",
+      "amount": 500.0,
+      "mode": "credit_card",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-08-04",
+      "amount": 220.0,
+      "mode": "upi",
+      "merchant": "AYAZ AHMED AFZAL AHMED SHAIKH",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-04",
+      "amount": 4000.0,
+      "mode": "upi",
+      "merchant": "krishnanmadhavan805@okaxis",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-04 05:36:08",
+      "amount": 55.0,
+      "mode": "credit_card",
+      "merchant": "ROPPEN T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-04 08:01:10",
+      "amount": 20.0,
+      "mode": "credit_card",
+      "merchant": "Jai Maha",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-04 09:39:35",
+      "amount": 129.0,
+      "mode": "credit_card",
+      "merchant": "Blinkit",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-05",
+      "amount": 1.0,
+      "mode": "upi",
+      "merchant": "KRISH GARG",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-05",
+      "amount": 2700.0,
+      "mode": "upi",
+      "merchant": "TULIIP ENTERPRISE",
+      "category": "Rent"
+    },
+    {
+      "date": "2026-08-05 01:18:46",
+      "amount": 491.0,
+      "mode": "credit_card",
+      "merchant": "SADAK CH",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-05 05:27:27",
+      "amount": 458.58,
+      "mode": "credit_card",
+      "merchant": "Zomato",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-06",
+      "amount": 26.0,
+      "mode": "upi",
+      "merchant": "Shree siddhivinayak tea",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-06 08:18:27",
+      "amount": 80.0,
+      "mode": "credit_card",
+      "merchant": "Duda ram",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-07 09:26:37",
+      "amount": 666.73,
+      "mode": "credit_card",
+      "merchant": "RENDER.COM",
+      "category": "Subscriptions"
+    },
+    {
+      "date": "2026-08-07",
+      "amount": 333.34,
+      "mode": "upi",
+      "merchant": "Hariharan Ganesh S",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-08-07",
+      "amount": 12.0,
+      "mode": "upi",
+      "merchant": "Shree siddhivinayak tea",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-07 01:07:12",
+      "amount": 170.0,
+      "mode": "credit_card",
+      "merchant": "POORNIMA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-07 08:28:45",
+      "amount": 1750.0,
+      "mode": "credit_card",
+      "merchant": "Duda ram",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-08",
+      "amount": 7000.0,
+      "mode": "upi",
+      "merchant": "shaziamfs@okicici",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-08 15:47:00",
+      "amount": 7000.0,
+      "mode": "imps",
+      "merchant": "KARNEESHKAR V",
+      "category": "Credit Card Payment"
+    },
+    {
+      "date": "2026-08-08 07:54:51",
+      "amount": 354.32,
+      "mode": "credit_card",
+      "merchant": "Zomato",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-08 09:05:54",
+      "amount": 330.0,
+      "mode": "credit_card",
+      "merchant": "COFFEE D",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-08 01:04:56",
+      "amount": 242.0,
+      "mode": "credit_card",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-08",
+      "amount": 505.0,
+      "mode": "upi",
+      "merchant": "MOHAMMAD ARSHAD KHAN",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-09 13:10:29",
+      "amount": 2.0,
+      "mode": "credit_card",
+      "merchant": "GOOGLE CLOUD",
+      "category": "Subscriptions"
+    },
+    {
+      "date": "2026-08-09 13:12:27",
+      "amount": 1000.0,
+      "mode": "credit_card",
+      "merchant": "GOOGLECLOUD",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-09",
+      "amount": 190.0,
+      "mode": "upi",
+      "merchant": "M/S.TIRUMALA VENTURES",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-09",
+      "amount": 390.0,
+      "mode": "upi",
+      "merchant": "COFFEE DAY GLOBAL LIMITED",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-09",
+      "amount": 1.0,
+      "mode": "upi",
+      "merchant": "Anomaly",
+      "category": "Subscriptions"
+    },
+    {
+      "date": "2026-08-09 22:02:00",
+      "amount": 2399.0,
+      "mode": "credit_card",
+      "merchant": "ANTHROPIC* CLAUDE SUB",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-10",
+      "amount": 2.0,
+      "mode": "upi",
+      "merchant": "LinkedIn",
+      "category": "Subscriptions"
+    },
+    {
+      "date": "2026-08-10 12:39:47",
+      "amount": 628.0,
+      "mode": "credit_card",
+      "merchant": "ITEEHA HOSPITALITY ENT",
+      "category": "Medical"
+    },
+    {
+      "date": "2026-08-10",
+      "amount": 24.0,
+      "mode": "upi",
+      "merchant": "Shree siddhivinayak tea",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-11",
+      "amount": 20.0,
+      "mode": "upi",
+      "merchant": "MOHMED SHAKIL SHAIKH VAKIL SHAIKH",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-11 07:59:31",
+      "amount": 10.0,
+      "mode": "credit_card",
+      "merchant": "ROPPEN T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-11 08:02:29",
+      "amount": 500.0,
+      "mode": "credit_card",
+      "merchant": "Roppen T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-11 01:02:26",
+      "amount": 281.4,
+      "mode": "credit_card",
+      "merchant": "Burger K",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-10",
+      "amount": 437.58,
+      "mode": "upi",
+      "merchant": "Zomato",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-12 02:02:13",
+      "amount": 502.0,
+      "mode": "credit_card",
+      "merchant": "SADAK CH",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-12",
+      "amount": 43.0,
+      "mode": "upi",
+      "merchant": "SAGAR RAMESH CHHEDA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-12 05:05:04",
+      "amount": 61.0,
+      "mode": "credit_card",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-08-12",
+      "amount": 20.0,
+      "mode": "upi",
+      "merchant": "Jai Mahalaxmi general stores",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-12",
+      "amount": 124.0,
+      "mode": "upi",
+      "merchant": "Blinkit",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-13",
+      "amount": 43.0,
+      "mode": "upi",
+      "merchant": "ABUBAKKAR SIDDIK CHOUDHARY",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-13",
+      "amount": 20.0,
+      "mode": "upi",
+      "merchant": "SHRAVANKUMAR GUPTA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-13 08:43:19",
+      "amount": 733.0,
+      "mode": "credit_card",
+      "merchant": "Blinkit",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-13",
+      "amount": 100.0,
+      "mode": "upi",
+      "merchant": "Aditya Mahendra Satpute",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-14 12:46:59",
+      "amount": 210.0,
+      "mode": "credit_card",
+      "merchant": "POORNIMA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-14 06:36:19",
+      "amount": 10449.0,
+      "mode": "credit_card",
+      "merchant": "MARKS AN",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-14 08:35:48",
+      "amount": 446.45,
+      "mode": "credit_card",
+      "merchant": "Zomato",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-13 21:27:10",
+      "amount": 2000.0,
+      "mode": "credit_card",
+      "merchant": "GOOGLESERVIS",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-14",
+      "amount": 20.0,
+      "mode": "upi",
+      "merchant": "SHRAVANKUMAR GUPTA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-14",
+      "amount": 100.0,
+      "mode": "upi",
+      "merchant": "NAZMA SALIM SHAIKH",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-16 11:16:55",
+      "amount": 509.6,
+      "mode": "credit_card",
+      "merchant": "Zomato",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-16 06:50:49",
+      "amount": 200.0,
+      "mode": "credit_card",
+      "merchant": "Vinod Ku",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-15",
+      "amount": 1370.0,
+      "mode": "credit_card",
+      "merchant": "GREEN TURTLE HOSPITALI",
+      "category": "Medical"
+    },
+    {
+      "date": "2026-08-20",
+      "amount": 5000.0,
+      "mode": "upi",
+      "merchant": "krishnanmadhavan805@okaxis",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-20 13:54:47",
+      "amount": 1041.3,
+      "mode": "credit_card",
+      "merchant": "GYFTR VIA SMARTBUY",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-20 07:55:10",
+      "amount": 56.26,
+      "mode": "credit_card",
+      "merchant": "Just My",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-20 12:15:13",
+      "amount": 105.0,
+      "mode": "credit_card",
+      "merchant": "POORNIMA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-20 09:07:28",
+      "amount": 268.0,
+      "mode": "credit_card",
+      "merchant": "RADHE SHYAM",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-20 10:23:16",
+      "amount": 184.0,
+      "mode": "credit_card",
+      "merchant": "CHAAYOS VEGA CITY MALL",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-17 04:45:55",
+      "amount": 700.0,
+      "mode": "credit_card",
+      "merchant": "ITEEHA HOSPITALITY ENT",
+      "category": "Medical"
+    },
+    {
+      "date": "2026-08-17",
+      "amount": 170.0,
+      "mode": "upi",
+      "merchant": "POORNIMA RESTAURANT LOWER PAREL",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-18",
+      "amount": 30.0,
+      "mode": "upi",
+      "merchant": "Shree siddhivinayak tea",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-18 10:05:30",
+      "amount": 156.0,
+      "mode": "credit_card",
+      "merchant": "BLINKIT",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-15",
+      "amount": 60.0,
+      "mode": "upi",
+      "merchant": "MUMBAI METRO RAIL CORPORATION LIMITED",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-08-15",
+      "amount": 250.96,
+      "mode": "upi",
+      "merchant": "Subway",
+      "category": "Subscriptions"
+    },
+    {
+      "date": "2026-08-16",
+      "amount": 145.0,
+      "mode": "upi",
+      "merchant": "Ashok Kumar Prabhudayal",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-16",
+      "amount": 70.0,
+      "mode": "upi",
+      "merchant": "Jai Mahalaxmi general stores",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-21",
+      "amount": 120.0,
+      "mode": "upi",
+      "merchant": "VINOD PATIDAR",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-21 02:55:58",
+      "amount": 283.0,
+      "mode": "credit_card",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-08-21 07:49:48",
+      "amount": 500.0,
+      "mode": "credit_card",
+      "merchant": "Roppen T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-21 08:05:38",
+      "amount": 43.0,
+      "mode": "credit_card",
+      "merchant": "Rapido Q",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-08-21 01:03:32",
+      "amount": 198.44,
+      "mode": "credit_card",
+      "merchant": "Burger K",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-21 06:14:44",
+      "amount": 80.0,
+      "mode": "credit_card",
+      "merchant": "Rapido Q",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-08-21 09:24:30",
+      "amount": 438.0,
+      "mode": "credit_card",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-22 11:29:55",
+      "amount": 458.58,
+      "mode": "credit_card",
+      "merchant": "Zomato",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-22 04:18:41",
+      "amount": 2625.0,
+      "mode": "credit_card",
+      "merchant": "ADITYA BIRLA FASHION A",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-22 05:48:41",
+      "amount": 272.0,
+      "mode": "credit_card",
+      "merchant": "SADAK CHAAP",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-22",
+      "amount": 60.0,
+      "mode": "upi",
+      "merchant": "M/S.TIRUMALA VENTURES",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-04",
+      "amount": 139.0,
+      "mode": "upi",
+      "merchant": "NITIN POPAT POTE",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-04",
+      "amount": 95.0,
+      "mode": "upi",
+      "merchant": "Rohidas Shivaji Kale",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-04",
+      "amount": 350.0,
+      "mode": "upi",
+      "merchant": "BHAGWAN N PADHI",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-04",
+      "amount": 185.0,
+      "mode": "upi",
+      "merchant": "KHAN SHER AFGAN",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-04 08:16:20",
+      "amount": 376.0,
+      "mode": "credit_card",
+      "merchant": "BLINK CO",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-04 12:34:33",
+      "amount": 88.0,
+      "mode": "credit_card",
+      "merchant": "Mohan sw",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-04 02:11:09",
+      "amount": 760.0,
+      "mode": "credit_card",
+      "merchant": "Siddhesh",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-04 10:30:49",
+      "amount": 294.0,
+      "mode": "credit_card",
+      "merchant": "Dominos",
+      "category": "Food"
+    },
+    {
+      "date": "2026-10-05 07:06:31",
+      "amount": 157.0,
+      "mode": "credit_card",
+      "merchant": "FLIPKART",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-10-03",
+      "amount": 1000.0,
+      "mode": "upi",
+      "merchant": "KEDAR PRASHANT BHAGWANRAO",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-03",
+      "amount": 50.0,
+      "mode": "upi",
+      "merchant": "KEDAR PRASHANT BHAGWANRAO",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-03",
+      "amount": 86.0,
+      "mode": "upi",
+      "merchant": "HUSEN MUNIHAR CHHAPARBAN",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-02 01:10:47",
+      "amount": 2758.0,
+      "mode": "credit_card",
+      "merchant": "Shoppers",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-02 01:33:11",
+      "amount": 147.0,
+      "mode": "credit_card",
+      "merchant": "Cinnabon",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-02 02:14:46",
+      "amount": 2046.01,
+      "mode": "credit_card",
+      "merchant": "LIFE STYLE INTERNATION",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-02 03:40:19",
+      "amount": 231.0,
+      "mode": "credit_card",
+      "merchant": "MS KATAKIRRR",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-02 06:47:54",
+      "amount": 40.0,
+      "mode": "credit_card",
+      "merchant": "Hanmante",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-02 09:29:47",
+      "amount": 189.0,
+      "mode": "credit_card",
+      "merchant": "Coco keb",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-03 09:23:34",
+      "amount": 400.0,
+      "mode": "credit_card",
+      "merchant": "HOTEL MA",
+      "category": "Food"
+    },
+    {
+      "date": "2026-10-03 02:50:47",
+      "amount": 1008.0,
+      "mode": "credit_card",
+      "merchant": "Sainath",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-02",
+      "amount": 113.0,
+      "mode": "upi",
+      "merchant": "Mr BALU VITTHAL VAKALE",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-01",
+      "amount": 450.0,
+      "mode": "upi",
+      "merchant": "SANKET DABHOLE",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-01",
+      "amount": 99.0,
+      "mode": "upi",
+      "merchant": "VANDANA BIRU KHOT",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-01 01:07:39",
+      "amount": 270.0,
+      "mode": "credit_card",
+      "merchant": "Iteeha C",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-01 04:48:35",
+      "amount": 460.0,
+      "mode": "credit_card",
+      "merchant": "Vinod Ku",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-01 11:13:37",
+      "amount": 418.0,
+      "mode": "credit_card",
+      "merchant": "GAURAV K",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-01",
+      "amount": 13500.0,
+      "mode": "upi",
+      "merchant": "tuliplivingsolutions-3@okaxis",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-10-01",
+      "amount": 80000.0,
+      "mode": "upi",
+      "merchant": "S VEL MURUGAN",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-10-01 06:22:00",
+      "amount": 13500.0,
+      "mode": "imps",
+      "merchant": "KARNEESHKAR V",
+      "category": "Rent"
+    },
+    {
+      "date": "2026-10-01 09:22:00",
+      "amount": 80000.0,
+      "mode": "imps",
+      "merchant": "KARNEESHKAR V",
+      "category": "Rent"
+    },
+    {
+      "date": "2026-09-30",
+      "amount": 500.0,
+      "mode": "upi",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-09-30",
+      "amount": 70.0,
+      "mode": "upi",
+      "merchant": "PALWANKAR HARSHADA .D.",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-29 05:40:53",
+      "amount": 458.69,
+      "mode": "credit_card",
+      "merchant": "ZOMATO L",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-29 08:46:56",
+      "amount": 212.0,
+      "mode": "credit_card",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-29 10:31:27",
+      "amount": 242.0,
+      "mode": "credit_card",
+      "merchant": "Blinkit",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-29",
+      "amount": 206.0,
+      "mode": "upi",
+      "merchant": "Blinkit",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-29 07:05:00",
+      "amount": 5000.0,
+      "mode": "imps",
+      "merchant": "KARNEESHKAR V",
+      "category": "Rent"
+    },
+    {
+      "date": "2026-09-28",
+      "amount": 20.0,
+      "mode": "upi",
+      "merchant": "SHRAVANKUMAR GUPTA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-28",
+      "amount": 27.0,
+      "mode": "upi",
+      "merchant": "Shree siddhivinayak tea",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-27 09:28:52",
+      "amount": 80.0,
+      "mode": "credit_card",
+      "merchant": "Vinod Ku",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-27 10:09:13",
+      "amount": 279.0,
+      "mode": "credit_card",
+      "merchant": "COFFEE D",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-27 12:23:08",
+      "amount": 149.0,
+      "mode": "credit_card",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-27 02:44:08",
+      "amount": 209.0,
+      "mode": "credit_card",
+      "merchant": "Blinkit",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-27",
+      "amount": 150.0,
+      "mode": "upi",
+      "merchant": "IQBAL AHMED RAMZAN SHEIKH",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-27",
+      "amount": 416.24,
+      "mode": "upi",
+      "merchant": "ZOMATO LTD",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-26 02:27:36",
+      "amount": 500.0,
+      "mode": "credit_card",
+      "merchant": "Roppen T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-26 08:40:31",
+      "amount": 316.0,
+      "mode": "credit_card",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-26",
+      "amount": 9.7,
+      "mode": "upi",
+      "merchant": "Indian Railways UTS",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-26",
+      "amount": 599.0,
+      "mode": "upi",
+      "merchant": "HERSH MAHESH VITEKAR",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-25 03:27:04",
+      "amount": 1029.0,
+      "mode": "credit_card",
+      "merchant": "HOTEL BHAGAT TARACHAND",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-25 09:08:16",
+      "amount": 208.0,
+      "mode": "credit_card",
+      "merchant": "Blinkit",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-23 09:56:13",
+      "amount": 518.69,
+      "mode": "credit_card",
+      "merchant": "Zomato M",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-24 06:29:21",
+      "amount": 253.0,
+      "mode": "credit_card",
+      "merchant": "Blinkit",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-23",
+      "amount": 440.0,
+      "mode": "upi",
+      "merchant": "Aditya Mahendra Satpute",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-23",
+      "amount": 9.7,
+      "mode": "upi",
+      "merchant": "Indian Railways UTS",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-22",
+      "amount": 100.0,
+      "mode": "upi",
+      "merchant": "UMESH UTTAM KADAM",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-22 07:31:44",
+      "amount": 246.0,
+      "mode": "credit_card",
+      "merchant": "blinkit",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-22 07:47:25",
+      "amount": 500.0,
+      "mode": "credit_card",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-09-22 05:48:23",
+      "amount": 458.69,
+      "mode": "credit_card",
+      "merchant": "Zomato",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-21 07:20:30",
+      "amount": 162.0,
+      "mode": "credit_card",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-21",
+      "amount": 2500.0,
+      "mode": "upi",
+      "merchant": "K MADHAVAN KRISHNAN",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-20 10:30:29",
+      "amount": 404.0,
+      "mode": "credit_card",
+      "merchant": "Amazon I",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-09-20 01:52:24",
+      "amount": 232.41,
+      "mode": "credit_card",
+      "merchant": "ZOMATO L",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-20 06:34:34",
+      "amount": 20.0,
+      "mode": "credit_card",
+      "merchant": "Jai Maha",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-20 07:05:32",
+      "amount": 207.0,
+      "mode": "credit_card",
+      "merchant": "Blinkit",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-20 07:54:59",
+      "amount": 372.74,
+      "mode": "credit_card",
+      "merchant": "ZOMATO",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-18 07:21:20",
+      "amount": 170.0,
+      "mode": "credit_card",
+      "merchant": "BLINKIT",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-18 12:30:31",
+      "amount": 466.0,
+      "mode": "credit_card",
+      "merchant": "Iteeha C",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-18 12:58:40",
+      "amount": 60.0,
+      "mode": "credit_card",
+      "merchant": "Pinky Di",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-18 04:59:28",
+      "amount": 20.0,
+      "mode": "credit_card",
+      "merchant": "Mr VINO",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-18 08:45:02",
+      "amount": 156.0,
+      "mode": "credit_card",
+      "merchant": "Blinkit",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-19 07:56:20",
+      "amount": 459.95,
+      "mode": "credit_card",
+      "merchant": "ZOMATO",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-19 01:40:08",
+      "amount": 356.0,
+      "mode": "credit_card",
+      "merchant": "COFFEE D",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-19 07:05:06",
+      "amount": 160.93,
+      "mode": "credit_card",
+      "merchant": "Fresh Si",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-17",
+      "amount": 30000.0,
+      "mode": "upi",
+      "merchant": "S VEL MURUGAN",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-09-17 12:17:49",
+      "amount": 340.0,
+      "mode": "credit_card",
+      "merchant": "POORNIMA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-17 05:48:25",
+      "amount": 335.0,
+      "mode": "credit_card",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-16 20:27:00",
+      "amount": 130000.0,
+      "mode": "imps",
+      "merchant": "KARNEESHKAR V",
+      "category": "Rent"
+    },
+    {
+      "date": "2026-09-16",
+      "amount": 100000.0,
+      "mode": "upi",
+      "merchant": "S VEL MURUGAN",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-09-16 07:37:14",
+      "amount": 500.0,
+      "mode": "credit_card",
+      "merchant": "Roppen T",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-16 01:24:19",
+      "amount": 298.0,
+      "mode": "credit_card",
+      "merchant": "Fred",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-15 03:59:01",
+      "amount": 80.0,
+      "mode": "credit_card",
+      "merchant": "Fred",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-15 06:13:08",
+      "amount": 221.0,
+      "mode": "credit_card",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-14",
+      "amount": 60.0,
+      "mode": "upi",
+      "merchant": "MUMBAI METRO RAIL CORPORATION LIMITED",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-09-14",
+      "amount": 184.0,
+      "mode": "upi",
+      "merchant": "IDUDE FOODS LLP",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-14",
+      "amount": 30.0,
+      "mode": "upi",
+      "merchant": "MUMBAI METRO RAIL CORPORATION LIMITED",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-09-14",
+      "amount": 300.0,
+      "mode": "upi",
+      "merchant": "ADITYA SINHA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-13 10:23:21",
+      "amount": 205.11,
+      "mode": "credit_card",
+      "merchant": "ZOMATO L",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-13 12:53:15",
+      "amount": 168.0,
+      "mode": "credit_card",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-13 05:54:25",
+      "amount": 440.31,
+      "mode": "credit_card",
+      "merchant": "ZOMATO L",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-13 06:28:46",
+      "amount": 50.0,
+      "mode": "credit_card",
+      "merchant": "Jai Maha",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-13 09:18:34",
+      "amount": 175.0,
+      "mode": "credit_card",
+      "merchant": "Blinkit",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-14 08:35:20",
+      "amount": 250.16,
+      "mode": "credit_card",
+      "merchant": "ZOMATO",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-14 10:40:40",
+      "amount": 346.0,
+      "mode": "credit_card",
+      "merchant": "COFFEE D",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-14 12:27:46",
+      "amount": 241.0,
+      "mode": "credit_card",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-14 04:53:31",
+      "amount": 320.0,
+      "mode": "credit_card",
+      "merchant": "Vinod Ku",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-14 07:15:35",
+      "amount": 550.0,
+      "mode": "credit_card",
+      "merchant": "RAJ NARA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-14 10:42:49",
+      "amount": 406.19,
+      "mode": "credit_card",
+      "merchant": "ZOMATO",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-12",
+      "amount": 594.22,
+      "mode": "upi",
+      "merchant": "ZOMATO",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-11 08:35:08",
+      "amount": 35.0,
+      "mode": "credit_card",
+      "merchant": "Jai Maha",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-12 07:28:40",
+      "amount": 288.51,
+      "mode": "credit_card",
+      "merchant": "ZOMATO",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-12 11:04:26",
+      "amount": 331.0,
+      "mode": "credit_card",
+      "merchant": "COFFEE D",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-12 07:44:58",
+      "amount": 182.0,
+      "mode": "credit_card",
+      "merchant": "Blinkit",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-12 10:20:04",
+      "amount": 172.0,
+      "mode": "credit_card",
+      "merchant": "Blinkit",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-11",
+      "amount": 30.0,
+      "mode": "upi",
+      "merchant": "Shree siddhivinayak tea",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-11",
+      "amount": 20.0,
+      "mode": "upi",
+      "merchant": "MUMBAI METRO RAIL CORPORATION LIMITED",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-09-10 06:16:16",
+      "amount": 80.0,
+      "mode": "credit_card",
+      "merchant": "Jai Maha",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-10 06:48:13",
+      "amount": 335.0,
+      "mode": "credit_card",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-10 08:13:21",
+      "amount": 100.0,
+      "mode": "credit_card",
+      "merchant": "MAHAVIR",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-09 22:01:00",
+      "amount": 2399.0,
+      "mode": "credit_card",
+      "merchant": "ANTHROPIC* CLAUDE SUB",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-09",
+      "amount": 1260.0,
+      "mode": "upi",
+      "merchant": "TULIIP ENTERPRISE",
+      "category": "Rent"
+    },
+    {
+      "date": "2026-09-09 01:38:10",
+      "amount": 628.0,
+      "mode": "credit_card",
+      "merchant": "SADAK CH",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-09 01:48:02",
+      "amount": 130.0,
+      "mode": "credit_card",
+      "merchant": "Pinky Di",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-08",
+      "amount": 12.0,
+      "mode": "upi",
+      "merchant": "Shree siddhivinayak tea",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-08 08:02:43",
+      "amount": 43.0,
+      "mode": "credit_card",
+      "merchant": "Rapido Q",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-09-08 01:16:51",
+      "amount": 533.0,
+      "mode": "credit_card",
+      "merchant": "New York",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-08 07:26:53",
+      "amount": 120.0,
+      "mode": "credit_card",
+      "merchant": "Vinod Ku",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-08 08:30:53",
+      "amount": 30.0,
+      "mode": "credit_card",
+      "merchant": "Jai Maha",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-07",
+      "amount": 66.0,
+      "mode": "upi",
+      "merchant": "MABOOP .",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-07 07:53:34",
+      "amount": 46.0,
+      "mode": "credit_card",
+      "merchant": "Rapido Q",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-09-06",
+      "amount": 500.0,
+      "mode": "upi",
+      "merchant": "SAIPRAKASH RADHAKISHAN ALISHETTY",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-06 04:31:43",
+      "amount": 101.0,
+      "mode": "credit_card",
+      "merchant": "JAYLAL B",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-06 07:03:23",
+      "amount": 343.0,
+      "mode": "credit_card",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-06 07:11:09",
+      "amount": 1820.0,
+      "mode": "credit_card",
+      "merchant": "Duda ram",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-04",
+      "amount": 13500.0,
+      "mode": "upi",
+      "merchant": "tuliplivingsolutions-3@okaxis",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-03 12:51:14",
+      "amount": 340.0,
+      "mode": "credit_card",
+      "merchant": "POORNIMA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-03 01:13:55",
+      "amount": 24.0,
+      "mode": "credit_card",
+      "merchant": "Harshada",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-03 06:00:18",
+      "amount": 500.0,
+      "mode": "credit_card",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-09-03 07:21:51",
+      "amount": 40.0,
+      "mode": "credit_card",
+      "merchant": "Vinod Ku",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-03 08:15:50",
+      "amount": 65.0,
+      "mode": "credit_card",
+      "merchant": "Jai Maha",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-02 06:11:20",
+      "amount": 406.08,
+      "mode": "credit_card",
+      "merchant": "ZOMATO L",
+      "category": "Food"
+    },
+    {
+      "date": "2026-09-01 19:44:00",
+      "amount": 13500.0,
+      "mode": "imps",
+      "merchant": "KARNEESHKAR V",
+      "category": "Rent"
+    },
+    {
+      "date": "2026-09-01",
+      "amount": 4.85,
+      "mode": "upi",
+      "merchant": "Indian Railways UTS",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-01 12:14:14",
+      "amount": 285.0,
+      "mode": "credit_card",
+      "merchant": "POORNIMA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-01 12:38:42",
+      "amount": 32.0,
+      "mode": "credit_card",
+      "merchant": "Swaraj F",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-09-01 08:21:57",
+      "amount": 288.0,
+      "mode": "credit_card",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-31 07:28:57",
+      "amount": 360.0,
+      "mode": "credit_card",
+      "merchant": "Vinod Ku",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-31 10:10:32",
+      "amount": 3000.0,
+      "mode": "credit_card",
+      "merchant": "JK PETROCHEM",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-08-30 18:59:00",
+      "amount": 20000.0,
+      "mode": "imps",
+      "merchant": "KARNEESHKAR V",
+      "category": "Rent"
+    },
+    {
+      "date": "2026-08-30 02:06:09",
+      "amount": 1167.66,
+      "mode": "credit_card",
+      "merchant": "ZOMATO",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-30 07:48:02",
+      "amount": 71.3,
+      "mode": "credit_card",
+      "merchant": "Fresh Si",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-30",
+      "amount": 180.0,
+      "mode": "upi",
+      "merchant": "M/S.TIRUMALA VENTURES",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-30",
+      "amount": 584.0,
+      "mode": "upi",
+      "merchant": "VITTHAL DINKAR KASHID",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-30",
+      "amount": 20000.0,
+      "mode": "upi",
+      "merchant": "S VEL MURUGAN",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-08-29 12:08:46",
+      "amount": 1937.97,
+      "mode": "credit_card",
+      "merchant": "DISTRICT",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-29 02:54:05",
+      "amount": 641.0,
+      "mode": "credit_card",
+      "merchant": "Bull Bre",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-29 08:32:29",
+      "amount": 278.0,
+      "mode": "credit_card",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-29",
+      "amount": 35.0,
+      "mode": "upi",
+      "merchant": "Chandni Khatoon",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-29 08:43:00",
+      "amount": 4000.0,
+      "mode": "imps",
+      "merchant": "KARNEESHKAR V",
+      "category": "Rent"
+    },
+    {
+      "date": "2026-08-28 05:58:50",
+      "amount": 391.38,
+      "mode": "credit_card",
+      "merchant": "ZOMATO L",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-28 06:34:16",
+      "amount": 50.0,
+      "mode": "credit_card",
+      "merchant": "Jai Maha",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-28 08:56:03",
+      "amount": 466.08,
+      "mode": "credit_card",
+      "merchant": "Zomato M",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-27",
+      "amount": 27.0,
+      "mode": "upi",
+      "merchant": "Shree siddhivinayak tea",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-27",
+      "amount": 4.85,
+      "mode": "upi",
+      "merchant": "Indian Railways UTS",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-27",
+      "amount": 1837.0,
+      "mode": "upi",
+      "merchant": "amazon pay groceries",
+      "category": "Shopping"
+    },
+    {
+      "date": "2026-08-27",
+      "amount": 1000.0,
+      "mode": "upi",
+      "merchant": "VITTHAL DINKAR KASHID",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-27 12:41:07",
+      "amount": 466.0,
+      "mode": "credit_card",
+      "merchant": "Iteeha C",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-27 04:02:37",
+      "amount": 20.0,
+      "mode": "credit_card",
+      "merchant": "OM PANIP",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-26 01:09:49",
+      "amount": 654.0,
+      "mode": "credit_card",
+      "merchant": "SADAK CH",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-26 05:26:43",
+      "amount": 500.0,
+      "mode": "credit_card",
+      "merchant": "Rapido",
+      "category": "Transport"
+    },
+    {
+      "date": "2026-08-26",
+      "amount": 295.34,
+      "mode": "upi",
+      "merchant": "ACHYUT NARAYAN H",
+      "category": "Personal Transfer"
+    },
+    {
+      "date": "2026-08-25",
+      "amount": 30.0,
+      "mode": "upi",
+      "merchant": "Shree siddhivinayak tea",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-25 12:58:58",
+      "amount": 105.0,
+      "mode": "credit_card",
+      "merchant": "POORNIMA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-25 01:19:07",
+      "amount": 70.0,
+      "mode": "credit_card",
+      "merchant": "Swaraj F",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-25 05:55:29",
+      "amount": 365.0,
+      "mode": "credit_card",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-25 07:48:50",
+      "amount": 199.92,
+      "mode": "credit_card",
+      "merchant": "Fresh Si",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-24",
+      "amount": 30.0,
+      "mode": "upi",
+      "merchant": "Shree siddhivinayak tea",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-24",
+      "amount": 4.85,
+      "mode": "upi",
+      "merchant": "Indian Railways UTS",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-24 01:01:38",
+      "amount": 340.0,
+      "mode": "credit_card",
+      "merchant": "POORNIMA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-24 01:01:38",
+      "amount": 340.0,
+      "mode": "credit_card",
+      "merchant": "POORNIMA",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-24 08:01:14",
+      "amount": 145.0,
+      "mode": "credit_card",
+      "merchant": "Vinod Ku",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-23 09:54:17",
+      "amount": 536.0,
+      "mode": "credit_card",
+      "merchant": "SANDWIZZ",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-23 04:14:53",
+      "amount": 45.0,
+      "mode": "credit_card",
+      "merchant": "Jai Maha",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-23 09:37:07",
+      "amount": 71.48,
+      "mode": "credit_card",
+      "merchant": "Fresh Si",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-23 09:37:07",
+      "amount": 71.48,
+      "mode": "credit_card",
+      "merchant": "Fresh Si",
+      "category": "Uncategorized"
+    },
+    {
+      "date": "2026-08-23 10:47:46",
+      "amount": 294.0,
+      "mode": "credit_card",
+      "merchant": "EatClub",
+      "category": "Food"
+    },
+    {
+      "date": "2026-08-23 10:47:46",
+      "amount": 294.0,
+      "mode": "credit_card",
+      "merchant": "EatClub",
+      "category": "Food"
     }
   ],
   "categories": [
     "Personal Transfer",
-    "Investment",
-    "Uncategorized",
-    "Shopping",
-    "Misc",
-    "Food",
     "Rent",
+    "Uncategorized",
+    "Food",
+    "Investment",
+    "Shopping",
     "Transport",
-    "Subscriptions",
+    "Credit Card Payment",
+    "Internal Transfer",
+    "Misc",
     "Fuel",
-    "Entertainment",
-    "Groceries",
+    "Business",
     "Travel",
+    "Entertainment",
+    "Subscriptions",
     "Medical",
-    "Fitness / Self Improvement",
-    "Grooming"
+    "Groceries",
+    "Grooming",
+    "Fitness / Self Improvement"
   ],
   "category_totals": {
-    "Food": 18248.949999999997,
-    "Entertainment": 3245.6700000000005,
-    "Shopping": 20996.8,
-    "Groceries": 856.15,
-    "Investment": 62803.03,
+    "Food": 111905.06000000003,
+    "Entertainment": 10573.710000000001,
+    "Shopping": 37086.89,
+    "Groceries": 2727.06,
+    "Investment": 82567.26,
     "Fitness / Self Improvement": 307.08,
-    "Personal Transfer": 145007.6,
-    "Uncategorized": 60617.13,
-    "Transport": 10942.99,
-    "Fuel": 3594.47,
-    "Subscriptions": 5262.6,
-    "Misc": 18686.300000000003,
-    "Medical": 460.0,
-    "Rent": 13532.0,
-    "Travel": 563.85,
-    "Grooming": 300.0
+    "Personal Transfer": 486389.49000000005,
+    "Transport": 29463.239999999998,
+    "Fuel": 13374.18,
+    "Subscriptions": 10443.199999999999,
+    "Misc": 19359.760000000002,
+    "Uncategorized": 201830.26000000007,
+    "Medical": 7568.0,
+    "Rent": 347492.0,
+    "Travel": 11310.85,
+    "Grooming": 376.0,
+    "Credit Card Payment": 26999.0,
+    "Business": 12082.83,
+    "Internal Transfer": 20000.0
   },
   "monthly_breakdown": [
     {
       "month": "2025-04",
       "total": 553.4,
-      "Personal Transfer": 224.0,
-      "Investment": 0,
-      "Uncategorized": 48.0,
-      "Shopping": 46.0,
-      "Misc": 0,
-      "Food": 10.0,
+      "Personal Transfer": 272.0,
       "Rent": 0,
+      "Uncategorized": 0,
+      "Food": 10.0,
+      "Investment": 0,
+      "Shopping": 46.0,
       "Transport": 0,
-      "Subscriptions": 0,
+      "Credit Card Payment": 0,
+      "Internal Transfer": 0,
+      "Misc": 0,
       "Fuel": 0,
-      "Entertainment": 225.4,
-      "Groceries": 0,
+      "Business": 0,
       "Travel": 0,
+      "Entertainment": 225.4,
+      "Subscriptions": 0,
       "Medical": 0,
-      "Fitness / Self Improvement": 0,
-      "Grooming": 0
+      "Groceries": 0,
+      "Grooming": 0,
+      "Fitness / Self Improvement": 0
     },
     {
       "month": "2025-05",
       "total": 27828.300000000003,
-      "Personal Transfer": 1500.0,
-      "Investment": 0,
-      "Uncategorized": 20704.0,
-      "Shopping": 320.0,
-      "Misc": 2189.3,
-      "Food": 2413.0,
+      "Personal Transfer": 2205.0,
       "Rent": 0,
+      "Uncategorized": 0,
+      "Food": 2413.0,
+      "Investment": 0,
+      "Shopping": 320.0,
       "Transport": 700.0,
-      "Subscriptions": 2.0,
+      "Credit Card Payment": 19999.0,
+      "Internal Transfer": 0,
+      "Misc": 2189.3,
       "Fuel": 0,
-      "Entertainment": 0,
-      "Groceries": 0,
+      "Business": 0,
       "Travel": 0,
+      "Entertainment": 0,
+      "Subscriptions": 2.0,
       "Medical": 0,
-      "Fitness / Self Improvement": 0,
-      "Grooming": 0
+      "Groceries": 0,
+      "Grooming": 0,
+      "Fitness / Self Improvement": 0
     },
     {
       "month": "2025-06",
       "total": 9170.37,
-      "Personal Transfer": 0,
-      "Investment": 0,
-      "Uncategorized": 6856.1,
-      "Shopping": 259.0,
-      "Misc": 349.0,
-      "Food": 1079.0,
+      "Personal Transfer": 1553.66,
       "Rent": 0,
+      "Uncategorized": 116.0,
+      "Food": 1079.0,
+      "Investment": 0,
+      "Shopping": 259.0,
       "Transport": 30.0,
-      "Subscriptions": 0,
+      "Credit Card Payment": 0,
+      "Internal Transfer": 0,
+      "Misc": 349.0,
       "Fuel": 0,
-      "Entertainment": 497.27000000000004,
-      "Groceries": 0,
+      "Business": 0,
       "Travel": 0,
+      "Entertainment": 5683.71,
+      "Subscriptions": 0,
       "Medical": 0,
-      "Fitness / Self Improvement": 0,
-      "Grooming": 100.0
+      "Groceries": 0,
+      "Grooming": 100.0,
+      "Fitness / Self Improvement": 0
     },
     {
       "month": "2025-07",
       "total": 5106.84,
-      "Personal Transfer": 0,
-      "Investment": 0,
-      "Uncategorized": 2084.84,
-      "Shopping": 0,
-      "Misc": 0,
-      "Food": 0,
+      "Personal Transfer": 909.8399999999999,
       "Rent": 433.0,
+      "Uncategorized": 1175.0,
+      "Food": 0,
+      "Investment": 0,
+      "Shopping": 0,
       "Transport": 567.0,
-      "Subscriptions": 2022.0,
+      "Credit Card Payment": 0,
+      "Internal Transfer": 0,
+      "Misc": 0,
       "Fuel": 0,
-      "Entertainment": 0,
-      "Groceries": 0,
+      "Business": 0,
       "Travel": 0,
+      "Entertainment": 0,
+      "Subscriptions": 2022.0,
       "Medical": 0,
-      "Fitness / Self Improvement": 0,
-      "Grooming": 0
+      "Groceries": 0,
+      "Grooming": 0,
+      "Fitness / Self Improvement": 0
     },
     {
       "month": "2025-08",
       "total": 5073.07,
-      "Personal Transfer": 748.52,
-      "Investment": 0,
-      "Uncategorized": 1680.6,
-      "Shopping": 20.0,
-      "Misc": 0,
-      "Food": 1089.35,
+      "Personal Transfer": 1301.12,
       "Rent": 0,
+      "Uncategorized": 0,
+      "Food": 2217.35,
+      "Investment": 0,
+      "Shopping": 20.0,
       "Transport": 0,
-      "Subscriptions": 1534.6,
+      "Credit Card Payment": 0,
+      "Internal Transfer": 0,
+      "Misc": 0,
       "Fuel": 0,
-      "Entertainment": 0,
-      "Groceries": 0,
+      "Business": 0,
       "Travel": 0,
+      "Entertainment": 0,
+      "Subscriptions": 1534.6,
       "Medical": 0,
-      "Fitness / Self Improvement": 0,
-      "Grooming": 0
+      "Groceries": 0,
+      "Grooming": 0,
+      "Fitness / Self Improvement": 0
     },
     {
       "month": "2025-09",
       "total": 42246.53,
-      "Personal Transfer": 20981.04,
-      "Investment": 0,
-      "Uncategorized": 2299.1400000000003,
-      "Shopping": 508.0,
-      "Misc": 265.5,
-      "Food": 4177.0,
+      "Personal Transfer": 22267.18,
       "Rent": 13099.0,
+      "Uncategorized": 250.0,
+      "Food": 4940.0,
+      "Investment": 0,
+      "Shopping": 508.0,
       "Transport": 130.0,
-      "Subscriptions": 203.0,
+      "Credit Card Payment": 0,
+      "Internal Transfer": 0,
+      "Misc": 265.5,
       "Fuel": 0,
-      "Entertainment": 0,
-      "Groceries": 0,
+      "Business": 0,
       "Travel": 563.85,
+      "Entertainment": 0,
+      "Subscriptions": 203.0,
       "Medical": 0,
-      "Fitness / Self Improvement": 0,
-      "Grooming": 20.0
+      "Groceries": 0,
+      "Grooming": 20.0,
+      "Fitness / Self Improvement": 0
     },
     {
       "month": "2025-10",
       "total": 44952.6,
-      "Personal Transfer": 30000.0,
-      "Investment": 1500.0,
-      "Uncategorized": 5441.0,
-      "Shopping": 2557.2,
-      "Misc": 2300.0,
-      "Food": 1448.4,
+      "Personal Transfer": 34858.0,
       "Rent": 0,
+      "Uncategorized": 170.0,
+      "Food": 1861.4,
+      "Investment": 1500.0,
+      "Shopping": 2557.2,
       "Transport": 1197.0,
-      "Subscriptions": 49.0,
+      "Credit Card Payment": 0,
+      "Internal Transfer": 0,
+      "Misc": 2300.0,
       "Fuel": 0,
-      "Entertainment": 0,
-      "Groceries": 0,
+      "Business": 0,
       "Travel": 0,
+      "Entertainment": 0,
+      "Subscriptions": 49.0,
       "Medical": 460.0,
-      "Fitness / Self Improvement": 0,
-      "Grooming": 0
+      "Groceries": 0,
+      "Grooming": 0,
+      "Fitness / Self Improvement": 0
     },
     {
       "month": "2025-11",
-      "total": 55655.090000000004,
-      "Personal Transfer": 25712.0,
-      "Investment": 21254.940000000002,
-      "Uncategorized": 3466.0,
-      "Shopping": 177.0,
-      "Misc": 1.0,
-      "Food": 518.0,
+      "total": 56172.630000000005,
+      "Personal Transfer": 29168.0,
       "Rent": 0,
+      "Uncategorized": 70.0,
+      "Food": 930.0,
+      "Investment": 21254.940000000002,
+      "Shopping": 177.0,
       "Transport": 1245.0,
-      "Subscriptions": 716.0,
+      "Credit Card Payment": 0,
+      "Internal Transfer": 0,
+      "Misc": 1.0,
       "Fuel": 0,
-      "Entertainment": 2500.0,
-      "Groceries": 65.15,
+      "Business": 0,
       "Travel": 0,
+      "Entertainment": 2500.0,
+      "Subscriptions": 716.0,
       "Medical": 0,
-      "Fitness / Self Improvement": 0,
-      "Grooming": 0
+      "Groceries": 110.69,
+      "Grooming": 0,
+      "Fitness / Self Improvement": 0
+    },
+    {
+      "month": "2025-12",
+      "total": 58523.56,
+      "Personal Transfer": 36430.06,
+      "Rent": 0,
+      "Uncategorized": 20117.0,
+      "Food": 1402.0,
+      "Investment": 0,
+      "Shopping": 95.0,
+      "Transport": 143.0,
+      "Credit Card Payment": 0,
+      "Internal Transfer": 0,
+      "Misc": 0,
+      "Fuel": 0,
+      "Business": 0,
+      "Travel": 0,
+      "Entertainment": 0,
+      "Subscriptions": 0,
+      "Medical": 0,
+      "Groceries": 336.5,
+      "Grooming": 0,
+      "Fitness / Self Improvement": 0
+    },
+    {
+      "month": "2026-01",
+      "total": 41145.18,
+      "Personal Transfer": 33173.28,
+      "Rent": 0,
+      "Uncategorized": 654.0,
+      "Food": 1793.0,
+      "Investment": 0,
+      "Shopping": 5120.03,
+      "Transport": 0,
+      "Credit Card Payment": 0,
+      "Internal Transfer": 0,
+      "Misc": 0,
+      "Fuel": 0,
+      "Business": 0,
+      "Travel": 0,
+      "Entertainment": 0,
+      "Subscriptions": 200.0,
+      "Medical": 0,
+      "Groceries": 128.87,
+      "Grooming": 76.0,
+      "Fitness / Self Improvement": 0
     },
     {
       "month": "2026-02",
-      "total": 258.0,
-      "Personal Transfer": 0,
-      "Investment": 0,
-      "Uncategorized": 0,
-      "Shopping": 0,
-      "Misc": 0,
-      "Food": 244.0,
+      "total": 2949.0,
+      "Personal Transfer": 170.0,
       "Rent": 0,
-      "Transport": 14.0,
-      "Subscriptions": 0,
+      "Uncategorized": 0,
+      "Food": 863.0,
+      "Investment": 0,
+      "Shopping": 0,
+      "Transport": 916.0,
+      "Credit Card Payment": 0,
+      "Internal Transfer": 0,
+      "Misc": 0,
       "Fuel": 0,
-      "Entertainment": 0,
-      "Groceries": 0,
+      "Business": 0,
       "Travel": 0,
+      "Entertainment": 0,
+      "Subscriptions": 1000.0,
       "Medical": 0,
-      "Fitness / Self Improvement": 0,
-      "Grooming": 0
+      "Groceries": 0,
+      "Grooming": 0,
+      "Fitness / Self Improvement": 0
     },
     {
       "month": "2026-03",
       "total": 46915.36,
-      "Personal Transfer": 24248.86,
-      "Investment": 20000.0,
-      "Uncategorized": 604.5,
-      "Shopping": 125.0,
-      "Misc": 0,
-      "Food": 1071.0,
+      "Personal Transfer": 24388.86,
       "Rent": 0,
+      "Uncategorized": 0,
+      "Food": 1071.0,
+      "Investment": 20000.0,
+      "Shopping": 125.0,
       "Transport": 30.0,
-      "Subscriptions": 666.0,
+      "Credit Card Payment": 0,
+      "Internal Transfer": 0,
+      "Misc": 0,
       "Fuel": 0,
-      "Entertainment": 0,
-      "Groceries": 170.0,
+      "Business": 0,
       "Travel": 0,
+      "Entertainment": 0,
+      "Subscriptions": 1130.5,
       "Medical": 0,
-      "Fitness / Self Improvement": 0,
-      "Grooming": 0
+      "Groceries": 170.0,
+      "Grooming": 0,
+      "Fitness / Self Improvement": 0
     },
     {
       "month": "2026-04",
       "total": 99169.62000000001,
-      "Personal Transfer": 32389.17,
-      "Investment": 9940.03,
-      "Uncategorized": 16519.95,
-      "Shopping": 16445.6,
-      "Misc": 13581.5,
-      "Food": 4001.98,
+      "Personal Transfer": 34561.29,
       "Rent": 0,
+      "Uncategorized": 0,
+      "Food": 4001.98,
+      "Investment": 9940.03,
+      "Shopping": 18445.6,
       "Transport": 3427.8500000000004,
-      "Subscriptions": 70.0,
+      "Credit Card Payment": 0,
+      "Internal Transfer": 0,
+      "Misc": 13581.5,
       "Fuel": 2749.54,
-      "Entertainment": 0,
-      "Groceries": 44.0,
+      "Business": 12082.83,
       "Travel": 0,
+      "Entertainment": 0,
+      "Subscriptions": 70.0,
       "Medical": 0,
-      "Fitness / Self Improvement": 0,
-      "Grooming": 0
+      "Groceries": 309.0,
+      "Grooming": 0,
+      "Fitness / Self Improvement": 0
     },
     {
       "month": "2026-05",
-      "total": 28495.439999999995,
-      "Personal Transfer": 9204.01,
-      "Investment": 10108.06,
-      "Uncategorized": 913.0,
-      "Shopping": 539.0,
-      "Misc": 0,
-      "Food": 2197.2200000000003,
+      "total": 61092.37999999999,
+      "Personal Transfer": 25710.35,
       "Rent": 0,
+      "Uncategorized": 1458.0,
+      "Food": 5212.22,
+      "Investment": 10108.06,
+      "Shopping": 932.0,
       "Transport": 3602.14,
-      "Subscriptions": 0,
-      "Fuel": 844.93,
+      "Credit Card Payment": 0,
+      "Internal Transfer": 0,
+      "Misc": 0,
+      "Fuel": 994.93,
+      "Business": 0,
+      "Travel": 10747.0,
       "Entertainment": 23.0,
-      "Groceries": 577.0,
-      "Travel": 0,
+      "Subscriptions": 798.5999999999999,
       "Medical": 0,
-      "Fitness / Self Improvement": 307.08,
-      "Grooming": 180.0
+      "Groceries": 1019.0,
+      "Grooming": 180.0,
+      "Fitness / Self Improvement": 307.08
+    },
+    {
+      "month": "2026-06",
+      "total": 125937.56999999999,
+      "Personal Transfer": 8189.0,
+      "Rent": 49500.0,
+      "Uncategorized": 787.0,
+      "Food": 41250.15000000001,
+      "Investment": 0,
+      "Shopping": 5691.0,
+      "Transport": 5996.25,
+      "Credit Card Payment": 0,
+      "Internal Transfer": 0,
+      "Misc": 673.46,
+      "Fuel": 9629.71,
+      "Business": 0,
+      "Travel": 0,
+      "Entertainment": 0,
+      "Subscriptions": 2.0,
+      "Medical": 3566.0,
+      "Groceries": 653.0,
+      "Grooming": 0,
+      "Fitness / Self Improvement": 0
+    },
+    {
+      "month": "2026-07",
+      "total": 86829.22999999998,
+      "Personal Transfer": 603.1700000000001,
+      "Rent": 0,
+      "Uncategorized": 59687.36,
+      "Food": 16114.229999999998,
+      "Investment": 0,
+      "Shopping": 393.05999999999995,
+      "Transport": 5253.0,
+      "Credit Card Payment": 0,
+      "Internal Transfer": 0,
+      "Misc": 0,
+      "Fuel": 0,
+      "Business": 0,
+      "Travel": 0,
+      "Entertainment": 2141.6,
+      "Subscriptions": 1792.81,
+      "Medical": 844.0,
+      "Groceries": 0,
+      "Grooming": 0,
+      "Fitness / Self Improvement": 0
+    },
+    {
+      "month": "2026-08",
+      "total": 195344.05000000002,
+      "Personal Transfer": 20628.68,
+      "Rent": 41200.0,
+      "Uncategorized": 64382.710000000014,
+      "Food": 12383.739999999998,
+      "Investment": 19764.23,
+      "Shopping": 1837.0,
+      "Transport": 4527.0,
+      "Credit Card Payment": 7000.0,
+      "Internal Transfer": 20000.0,
+      "Misc": 0,
+      "Fuel": 0,
+      "Business": 0,
+      "Travel": 0,
+      "Entertainment": 0,
+      "Subscriptions": 922.69,
+      "Medical": 2698.0,
+      "Groceries": 0,
+      "Grooming": 0,
+      "Fitness / Self Improvement": 0
+    },
+    {
+      "month": "2026-09",
+      "total": 323637.1699999999,
+      "Personal Transfer": 130000.0,
+      "Rent": 149760.0,
+      "Uncategorized": 28105.18,
+      "Food": 13668.99,
+      "Investment": 0,
+      "Shopping": 404.0,
+      "Transport": 1699.0,
+      "Credit Card Payment": 0,
+      "Internal Transfer": 0,
+      "Misc": 0,
+      "Fuel": 0,
+      "Business": 0,
+      "Travel": 0,
+      "Entertainment": 0,
+      "Subscriptions": 0,
+      "Medical": 0,
+      "Groceries": 0,
+      "Grooming": 0,
+      "Fitness / Self Improvement": 0
+    },
+    {
+      "month": "2026-10",
+      "total": 199209.01,
+      "Personal Transfer": 80000.0,
+      "Rent": 93500.0,
+      "Uncategorized": 24858.010000000002,
+      "Food": 694.0,
+      "Investment": 0,
+      "Shopping": 157.0,
+      "Transport": 0,
+      "Credit Card Payment": 0,
+      "Internal Transfer": 0,
+      "Misc": 0,
+      "Fuel": 0,
+      "Business": 0,
+      "Travel": 0,
+      "Entertainment": 0,
+      "Subscriptions": 0,
+      "Medical": 0,
+      "Groceries": 0,
+      "Grooming": 0,
+      "Fitness / Self Improvement": 0
     }
   ],
   "months": [
@@ -2383,10 +7206,17 @@
     "2025-09",
     "2025-10",
     "2025-11",
+    "2025-12",
+    "2026-01",
     "2026-02",
     "2026-03",
     "2026-04",
-    "2026-05"
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10"
   ],
   "budget": {
     "Food": 3500,
@@ -2407,22 +7237,50 @@
   "top_merchants": [
     {
       "name": "S VEL MURUGAN",
-      "total": 71530.0
+      "total": 320531.0
+    },
+    {
+      "name": "KARNEESHKAR V",
+      "total": 319600.0
+    },
+    {
+      "name": "tuliplivingsolutions-3@okaxis",
+      "total": 57000.0
+    },
+    {
+      "name": "TULIIP ENTERPRISE",
+      "total": 53460.0
     },
     {
       "name": "S SOMASUNDARAM",
       "total": 40000.0
     },
     {
+      "name": "Wint Wealth",
+      "total": 39812.32
+    },
+    {
+      "name": "SANDHYA PG",
+      "total": 36467.0
+    },
+    {
+      "name": "RAZ*FITPALATE HOSPITAL",
+      "total": 26995.5
+    },
+    {
+      "name": "DEEPAK PRAKASH",
+      "total": 25000.0
+    },
+    {
       "name": "FOURDEGREEWATER SERVICES PRIVATE LIMITED",
       "total": 20228.95
     },
     {
-      "name": "Wint Wealth",
-      "total": 20048.09
+      "name": "ZERODHA BROKING LIMITED",
+      "total": 20000.0
     },
     {
-      "name": "ZERODHA BROKING LIMITED",
+      "name": "6386834357@ptyes",
       "total": 20000.0
     },
     {
@@ -2438,52 +7296,24 @@
       "total": 13581.5
     },
     {
-      "name": "SANDHYA PG",
-      "total": 10467.0
+      "name": "INDIGO",
+      "total": 12882.0
     },
     {
-      "name": "DEEPAK PRAKASH",
-      "total": 10000.0
+      "name": "Avneesh Kumar",
+      "total": 10855.0
     },
     {
-      "name": "RAZ*Interakt",
-      "total": 8260.0
+      "name": "Ing*GOIBIBO",
+      "total": 10747.0
     },
     {
-      "name": "ACHYUT NARAYAN H",
-      "total": 6687.97
-    },
-    {
-      "name": "ESWAR VARUN S",
-      "total": 5399.24
-    },
-    {
-      "name": "MC AGENCIES",
-      "total": 3594.47
-    },
-    {
-      "name": "REDBUS INDIA PRIVATE L",
-      "total": 3588.3500000000004
-    },
-    {
-      "name": "SRINIVASAN KANNAN",
-      "total": 3360.0
-    },
-    {
-      "name": "ASHA A",
-      "total": 3300.0
-    },
-    {
-      "name": "UBER * EATS PENDING",
-      "total": 3105.64
-    },
-    {
-      "name": "NAME DOT STORE INC",
-      "total": 2885.87
+      "name": "MARKS AN",
+      "total": 10449.0
     },
     {
       "name": "EatClub",
-      "total": 2718.0
+      "total": 9937.0
     }
   ]
 }

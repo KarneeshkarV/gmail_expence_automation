@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -11,18 +12,21 @@ from pathlib import Path
 
 # Reuse categorization logic from the sync script
 from sync_hdfc_expenses import (
-    CATEGORY_RULES,
     MONTHLY_BUDGET,
     categorize_merchant,
     load_dotenv,
-    run_gog,
+    run_google_cli,
 )
 
 OUTPUT_FILE = Path(__file__).parent / "dashboard_data.json"
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Export Google Sheets dashboard data")
+    parser.add_argument("--cli", choices=["gog", "gws"])
+    args = parser.parse_args()
     load_dotenv(Path(".env").resolve())
+    cli = args.cli or os.getenv("GOOGLE_CLI", "gog")
     account = os.getenv("GOG_ACCOUNT") or None
     spreadsheet_id = os.getenv("SPREADSHEET_ID")
     if not spreadsheet_id:
@@ -30,7 +34,7 @@ def main() -> int:
         return 1
 
     # Resolve tab name
-    metadata = run_gog(["sheets", "metadata", spreadsheet_id], account)
+    metadata = run_google_cli(["sheets", "metadata", spreadsheet_id], account, cli)
     tabs = [
         s["properties"]["title"]
         for s in metadata.get("sheets", [])
@@ -38,7 +42,7 @@ def main() -> int:
     ]
     tab = "Transactions" if "Transactions" in tabs else (tabs[0] if tabs else "Sheet1")
 
-    payload = run_gog(["sheets", "get", spreadsheet_id, f"{tab}!A:K"], account)
+    payload = run_google_cli(["sheets", "get", spreadsheet_id, f"{tab}!A:K"], account, cli)
     rows = payload.get("values", [])
     if len(rows) < 2:
         print("No data rows found", file=sys.stderr)

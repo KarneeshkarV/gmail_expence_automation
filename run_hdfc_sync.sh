@@ -184,8 +184,13 @@ run_step() {
   if ((rc != 0)); then
     if is_gog_auth_error "$out"; then
       local account="${GOG_ACCOUNT:-<account>}"
-      printf '%s [ERROR] gog auth: re-run gog auth add %s\n' \
-        "$(date --iso-8601=seconds)" "$account" >> "$LOG_FILE"
+      if [[ "${GOOGLE_CLI:-gog}" == "gws" ]]; then
+        printf '%s [ERROR] gws auth: re-run gws auth login -s gmail,sheets\n' \
+          "$(date --iso-8601=seconds)" >> "$LOG_FILE"
+      else
+        printf '%s [ERROR] gog auth: re-run gog auth add %s\n' \
+          "$(date --iso-8601=seconds)" "$account" >> "$LOG_FILE"
+      fi
     else
       local snippet
       snippet=$(printf '%s' "$out" | tail -n 5 | tr '\n' ' ')
