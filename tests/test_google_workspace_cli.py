@@ -225,6 +225,42 @@ def test_shared_history_across_backend_switch(config, monkeypatch):
     assert state["notified_unparsed_ids"] == ["unparsed-mail"]
 
 
+def test_retry_history_outside_search_window(config, monkeypatch):
+    sync.save_state(
+        config.state_file,
+        {
+            "spreadsheet_id": "shared-sheet",
+            "retry_message_ids": ["old-mail"],
+        },
+    )
+    calls = []
+
+    def runner(args, account, cli):
+        calls.append(args)
+        if args[:2] == ["gmail", "get"]:
+            return {"id": "old-mail", "threadId": "old-thread"}
+        if args[:3] == ["gmail", "thread", "get"]:
+            return {"thread": {"messages": [{"id": "old-mail"}]}}
+        return {}
+
+    monkeypatch.setattr(sync, "run_google_cli", runner)
+    monkeypatch.setattr(
+        sync,
+        "parse_transaction",
+        lambda message: {
+            "message_id": message["id"],
+            "amount": 43,
+            "txn_date": "2026-07-07",
+        },
+    )
+    monkeypatch.setattr(sys, "argv", ["sync", "--cli", "gws"])
+    assert sync.main() == 0
+    state = sync.load_state(config.state_file)
+    assert state["retry_message_ids"] == []
+    assert "old-mail" in state["processed_message_ids"]
+    assert any(args[:3] == ["gmail", "thread", "get"] for args in calls)
+
+
 def test_dry_run_no_writes(config, monkeypatch):
     sync.save_state(config.state_file, {"spreadsheet_id": "shared-sheet"})
     before = config.state_file.read_bytes()

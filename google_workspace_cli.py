@@ -57,6 +57,11 @@ def run_gws_operation(args: List[str]) -> Dict[str, Any]:
             seen_tokens.add(token)
             params["pageToken"] = token
         return {"threads": threads[:limit]}
+    if args[:2] == ["gmail", "get"]:
+        return run_gws_request(
+            ["gmail", "users", "messages", "get"],
+            {"userId": "me", "id": args[2], "format": "full"},
+        )
     if args[:3] == ["gmail", "thread", "get"]:
         return {
             "thread": run_gws_request(

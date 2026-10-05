@@ -142,9 +142,21 @@ Tests use mocked Google CLI responses and do not access Gmail or Sheets.
 - `message_id`
 - `snippet`
 - `synced_at`
+- `tag`
+- `original_amount`
+- `currency`
+
+Column B, `amount`, contains INR amounts only.
+Foreign-currency expenses leave column B empty and store their original amount and currency in columns L and M.
+Existing rows with no currency remain INR.
+The dashboard exports foreign-currency expenses separately and excludes them from INR totals.
 
 ## Notes
 
 - Only expense-like entries are inserted (`debited`, `spent`, etc.).
 - Credit/refund/reversal emails are skipped.
 - De-duplication is done via Gmail `message_id` in local state file (`.hdfc_sync_state.json`).
+- If a snippet cannot be parsed, the parser reads the full Gmail MIME body.
+- Failed expense message IDs stay in a shared retry queue, even after they leave the normal search window.
+- Retry failures stop the run rather than discard the message.
+- Older debug records marked `expense_unparsed` seed the retry queue automatically.

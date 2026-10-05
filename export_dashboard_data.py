@@ -42,13 +42,14 @@ def main() -> int:
     ]
     tab = "Transactions" if "Transactions" in tabs else (tabs[0] if tabs else "Sheet1")
 
-    payload = run_google_cli(["sheets", "get", spreadsheet_id, f"{tab}!A:K"], account, cli)
+    payload = run_google_cli(["sheets", "get", spreadsheet_id, f"{tab}!A:M"], account, cli)
     rows = payload.get("values", [])
     if len(rows) < 2:
         print("No data rows found", file=sys.stderr)
         return 1
 
     transactions = []
+    foreign_currency_transactions = []
     category_totals: dict[str, float] = defaultdict(float)
     monthly: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     monthly_totals: dict[str, float] = defaultdict(float)
@@ -56,6 +57,17 @@ def main() -> int:
 
     for row in rows[1:]:
         raw_date = str(row[0]).lstrip("'").strip() if row else ""
+        currency = row[12].strip() if len(row) > 12 and row[12] else "INR"
+        original_amount = row[11] if len(row) > 11 else (row[1] if len(row) > 1 else "")
+        if currency != "INR":
+            foreign_currency_transactions.append({
+                "date": raw_date,
+                "merchant": row[3] if len(row) > 3 else "",
+                "original_amount": original_amount,
+                "currency": currency,
+                "message_id": row[7] if len(row) > 7 else "",
+            })
+            continue
         try:
             amount = float(str(row[1]).replace(",", "")) if len(row) > 1 else 0.0
         except ValueError:
@@ -79,6 +91,8 @@ def main() -> int:
             "mode": mode,
             "merchant": merchant,
             "category": tag,
+            "currency": currency,
+            "original_amount": original_amount,
         })
 
         category_totals[tag] += amount
@@ -105,6 +119,7 @@ def main() -> int:
         "generated_at": __import__("datetime").datetime.now().isoformat(),
         "transaction_count": len(transactions),
         "transactions": transactions,
+        "foreign_currency_transactions": foreign_currency_transactions,
         "categories": all_categories,
         "category_totals": dict(category_totals),
         "monthly_breakdown": monthly_breakdown,

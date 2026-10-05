@@ -17,6 +17,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+from gmail_message_body import gmail_body_text
 from google_workspace_cli import run_gws_operation, validate_google_cli
 
 
@@ -648,7 +649,7 @@ def parse_icici_credit_card(
 
     main = re.search(
         r"Credit Card\s+[Xx*]+(\d{2,4})\s+has been used for a transaction of\s+"
-        r"(?:INR|Rs\.?)\s*([0-9,]+(?:\.[0-9]{1,2})?)\s+on\s+"
+        r"([A-Z]{3}|Rs\.?)\s*([0-9,]+(?:\.[0-9]{1,2})?)\s+on\s+"
         r"([A-Za-z]{3}\s+\d{1,2},\s*\d{4})"
         r"(?:\s+at\s+([0-9:]+(?:\s*[apAP][mM])?))?",
         snippet,
@@ -663,12 +664,18 @@ def parse_icici_credit_card(
     merchant = info_match.group(1).strip() if info_match else ""
     merchant = re.sub(r"^[A-Za-z]+-\d+-", "", merchant).strip()
 
-    txn_date = main.group(3)
-    if main.group(4):
-        txn_date = f"{txn_date} {main.group(4).upper()}"
+    txn_date = main.group(4)
+    if main.group(5):
+        txn_date = f"{txn_date} {main.group(5).upper()}"
+    currency = main.group(2).upper()
+    if currency.startswith("RS"):
+        currency = "INR"
+    original_amount = as_float(main.group(3))
 
     return {
-        "amount": as_float(main.group(2)),
+        "amount": original_amount if currency == "INR" else "",
+        "original_amount": original_amount,
+        "currency": currency,
         "mode": "credit_card",
         "merchant_or_payee": merchant,
         "account_or_card": f"XX{main.group(1)}",
@@ -777,7 +784,10 @@ def parse_transaction(message: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         return None
 
     if not is_expense_candidate(subject, snippet):
-        return None
+        body = gmail_body_text(message)
+        if not body or not is_expense_candidate(subject, body):
+            return None
+        snippet = body
 
     parsed: Optional[Dict[str, Any]] = None
     for parser in bank.parsers:
@@ -786,8 +796,17 @@ def parse_transaction(message: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             break
 
     if not parsed:
+        body = gmail_body_text(message)
+        if body and is_expense_candidate(subject, body):
+            for parser in bank.parsers:
+                parsed = parser(subject, body)
+                if parsed:
+                    break
+    if not parsed:
         return None
 
+    parsed.setdefault("original_amount", parsed.get("amount", ""))
+    parsed.setdefault("currency", "INR")
     parsed["message_id"] = message_id
     parsed["subject"] = subject
     parsed["snippet"] = snippet
@@ -962,12 +981,14 @@ def ensure_sheet(config: Config, state: Dict[str, Any]) -> str:
             "snippet",
             "synced_at",
             "tag",
+            "original_amount",
+            "currency",
         ]
     ]
 
     config.run_google_cli(
         [
-            "sheets", "update", spreadsheet_id, f"{config.tab_name}!A1:K1",
+            "sheets", "update", spreadsheet_id, f"{config.tab_name}!A1:M1",
             "--values-json", json.dumps(headers), "--input", "USER_ENTERED",
         ],
     )
@@ -1005,12 +1026,14 @@ def ensure_header_row(config: Config, spreadsheet_id: str, tab_name: str) -> Non
             "snippet",
             "synced_at",
             "tag",
+            "original_amount",
+            "currency",
         ]
     ]
 
     config.run_google_cli(
         [
-            "sheets", "update", spreadsheet_id, f"{tab_name}!A1:K1",
+            "sheets", "update", spreadsheet_id, f"{tab_name}!A1:M1",
             "--values-json", json.dumps(headers), "--input", "USER_ENTERED",
         ],
     )
@@ -1173,6 +1196,8 @@ def write_transactions(
                 t.get("snippet", ""),
                 t.get("synced_at", ""),
                 t.get("tag", ""),
+                t.get("original_amount", t.get("amount", "")),
+                t.get("currency", "INR"),
             ]
         )
 
@@ -1185,7 +1210,7 @@ def write_transactions(
     config.run_google_cli(
         [
             "sheets", "append", spreadsheet_id,
-            f"{tab_name}!A1",
+            f"{tab_name}!A1:M1",
             "--values-json", json.dumps(new_rows),
             "--input", "USER_ENTERED",
         ],
@@ -1525,6 +1550,7 @@ def main() -> int:
     state = load_state(config.state_file)
     processed_ids = set(state.get("processed_message_ids", []))
     notified_unparsed = set(state.get("notified_unparsed_ids", []))
+    retry_ids = set(state.get("retry_message_ids", []))
     newly_seen_ids: set[str] = set()
     new_unparsed: List[Dict[str, Any]] = []
 
@@ -1574,10 +1600,24 @@ def main() -> int:
             if len(row) > 7 and row[7].strip():
                 processed_ids.add(row[7].strip())
 
+    for mid, item in unparsed_debug.items():
+        if item.get("reason") == "expense_unparsed" and mid not in processed_ids:
+            retry_ids.add(mid)
+
     label_map = get_label_map(config)
     label_counts: Counter = Counter()
 
     threads = search_threads(config, since=search_since)
+    thread_ids = {thread.get("id") for thread in threads}
+    for mid in sorted(retry_ids - processed_ids):
+        payload = config.run_google_cli(["gmail", "get", mid, "--format", "full"])
+        message = payload.get("message", payload)
+        thread_id = message.get("threadId")
+        if not thread_id:
+            raise RuntimeError(f"Gmail retry missing thread ID: {mid}")
+        if thread_id not in thread_ids:
+            threads.append({"id": thread_id})
+            thread_ids.add(thread_id)
     transactions: List[Dict[str, Any]] = []
 
     for thread in threads:
@@ -1595,7 +1635,7 @@ def main() -> int:
             # mail still gets tagged (idempotent — skips mail already labelled).
             apply_bank_label(config, message, label_map, label_counts)
 
-            if message_id in processed_ids:
+            if message_id in processed_ids or message_id in newly_seen_ids:
                 if args.debug:
                     print(f"[SKIP already-processed] {message_id}")
                 continue
@@ -1605,6 +1645,8 @@ def main() -> int:
             snippet = message.get("snippet", "")
             parsed = parse_transaction(message)
             if parsed:
+                retry_ids.discard(message_id)
+                unparsed_debug.pop(message_id, None)
                 newly_seen_ids.add(message_id)
                 transactions.append(parsed)
                 if args.debug:
@@ -1632,6 +1674,7 @@ def main() -> int:
             }
 
             if reason == "expense_unparsed":
+                retry_ids.add(message_id)
                 # Looks like a spend but no rule matched — likely an HDFC
                 # wording change. Leave it unprocessed so a future parser
                 # fix can still pick it up, and alert once.
@@ -1672,6 +1715,7 @@ def main() -> int:
 
     if not config.dry_run:
         processed_ids.update(newly_seen_ids)
+        state["retry_message_ids"] = sorted(retry_ids - processed_ids)
         state["processed_message_ids"] = sorted(processed_ids)[-20000:]
         state["notified_unparsed_ids"] = sorted(notified_unparsed)[-5000:]
         state["last_run_date"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
