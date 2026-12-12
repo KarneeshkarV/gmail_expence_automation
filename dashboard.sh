@@ -66,12 +66,17 @@ fi
 
 # Start server
 step "Starting HTTP server"
-python3 -m http.server "$PORT" &>/dev/null &
+# Serve only the dashboard files, on loopback only. Serving the project
+# directory would expose .env, state files, and logs.
+SERVE_DIR="$(mktemp -d)"
+ln -s "$SCRIPT_DIR/dashboard.html" "$SERVE_DIR/dashboard.html"
+ln -s "$SCRIPT_DIR/dashboard_data.json" "$SERVE_DIR/dashboard_data.json"
+python3 -m http.server "$PORT" --bind 127.0.0.1 --directory "$SERVE_DIR" &>/dev/null &
 SERVER_PID=$!
 sleep 0.3
 ok "server up · pid ${BOLD}$SERVER_PID${RESET}"
 
-URL="http://localhost:$PORT/dashboard.html"
+URL="http://127.0.0.1:$PORT/dashboard.html"
 
 printf "\n"
 hr
@@ -93,6 +98,7 @@ cleanup() {
   printf "\n"
   step "Shutting down"
   kill "$SERVER_PID" 2>/dev/null || true
+  rm -rf "$SERVE_DIR"
   ok "server stopped"
   printf "\n"
   exit 0

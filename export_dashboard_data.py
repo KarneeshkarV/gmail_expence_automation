@@ -9,6 +9,7 @@ import os
 import sys
 from collections import defaultdict
 from pathlib import Path
+from typing import Any, List
 
 # Reuse categorization logic from the sync script
 from sync_hdfc_expenses import (
@@ -43,7 +44,11 @@ def main() -> int:
     tab = "Transactions" if "Transactions" in tabs else (tabs[0] if tabs else "Sheet1")
 
     payload = run_google_cli(["sheets", "get", spreadsheet_id, f"{tab}!A:M"], account, cli)
-    rows = payload.get("values", [])
+    return export_rows(payload.get("values", []))
+
+
+def export_rows(rows: List[List[Any]], output_file: Path = OUTPUT_FILE) -> int:
+    """Write dashboard JSON for sheet *rows* (header row first)."""
     if len(rows) < 2:
         print("No data rows found", file=sys.stderr)
         return 1
@@ -128,8 +133,8 @@ def main() -> int:
         "top_merchants": [{"name": n, "total": t} for n, t in top_merchants],
     }
 
-    OUTPUT_FILE.write_text(json.dumps(output, indent=2), encoding="utf-8")
-    print(f"Exported {len(transactions)} transactions to {OUTPUT_FILE}")
+    output_file.write_text(json.dumps(output, indent=2), encoding="utf-8")
+    print(f"Exported {len(transactions)} transactions to {output_file}")
     return 0
 
 

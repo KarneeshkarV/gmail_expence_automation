@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -32,6 +33,23 @@ DEFAULT_LOOKBACK_DAYS = 90
 DEFAULT_SEARCH_BUFFER_DAYS = 3
 # Warn if the newest sheet transaction is older than this (sync likely stalled).
 DEFAULT_STALE_ALERT_DAYS = 10
+SEARCH_MAX_THREADS = 1000
+FETCH_WORKERS = 8
+SHEET_HEADERS: List[str] = [
+    "txn_date",
+    "amount",
+    "mode",
+    "merchant_or_payee",
+    "account_or_card",
+    "reference_no",
+    "subject",
+    "message_id",
+    "snippet",
+    "synced_at",
+    "tag",
+    "original_amount",
+    "currency",
+]
 
 # gog / Google OAuth failure markers. Keep network/DNS failures out of this
 # list so only real auth problems fire a desktop notification.
@@ -516,10 +534,12 @@ def latest_sheet_date(values: List[str]) -> Optional[datetime]:
     return newest
 
 
-def is_expense_candidate(subject: str, snippet: str) -> bool:
+def is_expense_candidate(
+    subject: str, snippet: str, check_markers: bool = True
+) -> bool:
     text = f"{subject} {snippet}".lower()
 
-    if any(marker in text for marker in NON_TXN_MARKERS):
+    if check_markers and any(marker in text for marker in NON_TXN_MARKERS):
         return False
 
     has_expense = any(word in text for word in DEBIT_KEYWORDS)
@@ -764,6 +784,38 @@ BANKS: List[Bank] = [
 ]
 
 
+STRICT_PARSERS = frozenset({parse_hdfc_upi, parse_icici_credit_card, parse_icici_account})
+
+
+def run_parsers(
+    bank: Bank, subject: str, text: str, full_text: str
+) -> Optional[Dict[str, Any]]:
+    """Return the first parse of *text*, or None for non-expense mail.
+
+    When only a NON_TXN_MARKERS word blocks the mail, the strict
+    full-sentence parsers still run, so a marker word in the merchant name
+    (for example "LUCKY TRADERS") cannot drop a real spend. Refund and
+    credit wording still blocks every parser. In that marker case,
+    *full_text* (snippet and body) must also have no credit wording, so a
+    refund that quotes the original spend is not read as a spend.
+    """
+    if is_expense_candidate(subject, text):
+        strict_only = False
+    elif is_expense_candidate(
+        subject, text, check_markers=False
+    ) and not any(word in full_text.lower() for word in CREDIT_KEYWORDS):
+        strict_only = True
+    else:
+        return None
+    for parser in bank.parsers:
+        if strict_only and parser not in STRICT_PARSERS:
+            continue
+        parsed = parser(subject, text)
+        if parsed:
+            return parsed
+    return None
+
+
 def find_bank(from_header: str) -> Optional[Bank]:
     """Return the Bank whose sender markers match *from_header*, else None."""
     lowered = from_header.lower()
@@ -783,25 +835,15 @@ def parse_transaction(message: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     if not bank:
         return None
 
-    if not is_expense_candidate(subject, snippet):
-        body = gmail_body_text(message)
-        if not body or not is_expense_candidate(subject, body):
-            return None
-        snippet = body
-
-    parsed: Optional[Dict[str, Any]] = None
-    for parser in bank.parsers:
-        parsed = parser(subject, snippet)
-        if parsed:
-            break
-
+    snippet_candidate = is_expense_candidate(subject, snippet, check_markers=False)
+    body = gmail_body_text(message) or ""
+    full_text = f"{snippet} {body}"
+    parsed = run_parsers(bank, subject, snippet, full_text)
     if not parsed:
-        body = gmail_body_text(message)
-        if body and is_expense_candidate(subject, body):
-            for parser in bank.parsers:
-                parsed = parser(subject, body)
-                if parsed:
-                    break
+        if body:
+            parsed = run_parsers(bank, subject, body, full_text)
+            if parsed and not snippet_candidate:
+                snippet = body
     if not parsed:
         return None
 
@@ -833,13 +875,32 @@ def search_threads(
             if term not in terms:
                 terms.append(term)
     query = f"({senders}) ({' OR '.join(terms)}) {window}"
-    payload = config.run_google_cli(["gmail", "search", query, "--max", "1000"])
-    return payload.get("threads") or []
+    payload = config.run_google_cli(
+        ["gmail", "search", query, "--max", str(SEARCH_MAX_THREADS)]
+    )
+    threads = payload.get("threads") or []
+    if len(threads) >= SEARCH_MAX_THREADS or payload.get("nextPageToken"):
+        print(
+            f"Warning: Gmail search hit the {SEARCH_MAX_THREADS}-thread cap; "
+            "older mail in the window was not scanned. Use --since to backfill.",
+            file=sys.stderr,
+        )
+    return threads
 
 
 def get_thread_messages(config: Config, thread_id: str) -> List[Dict[str, Any]]:
     payload = config.run_google_cli(["gmail", "thread", "get", thread_id])
     return payload.get("thread", {}).get("messages", [])
+
+
+def fetch_threads(
+    config: Config, thread_ids: List[str]
+) -> List[List[Dict[str, Any]]]:
+    """Fetch thread messages concurrently; results keep the input order."""
+    if len(thread_ids) < 2:
+        return [get_thread_messages(config, tid) for tid in thread_ids]
+    with ThreadPoolExecutor(max_workers=FETCH_WORKERS) as pool:
+        return list(pool.map(lambda tid: get_thread_messages(config, tid), thread_ids))
 
 
 def get_label_map(config: Config) -> Dict[str, str]:
@@ -868,40 +929,41 @@ def apply_bank_label(
     message: Dict[str, Any],
     label_map: Dict[str, str],
     counters: Counter,
-) -> None:
+) -> bool:
     """Add the Bank Credit/Debit Gmail label to one HDFC alert mail.
 
     Idempotent: skips mail that already carries the target label (via labelIds,
     no extra API call). A failed modify warns and continues — one bad mail must
-    never abort the sync.
+    never abort the sync. Returns False when the mail still needs a label
+    (missing target label or failed modify).
     """
     if not label_map:
-        return
+        return True
     from_header = get_header(message, "From")
     if not find_bank(from_header):
-        return
+        return True
 
     subject = get_header(message, "Subject")
     snippet = message.get("snippet", "")
     direction = classify_direction(subject, snippet)
     if not direction:
-        return
+        return True
 
     target = LABEL_CREDIT if direction == "credit" else LABEL_DEBIT
     target_id = label_map.get(target)
     if not target_id:
-        return
+        return False
 
     message_id = message.get("id")
     if not message_id:
-        return
+        return True
     if target_id in message.get("labelIds", []):
-        return
+        return True
 
     if config.dry_run:
         print(f"[LABEL {direction}] {message_id} | {subject[:70]}")
         counters[direction] += 1
-        return
+        return True
 
     try:
         config.run_google_cli(
@@ -910,8 +972,9 @@ def apply_bank_label(
         )
     except RuntimeError as exc:
         print(f"  (label modify failed for {message_id}: {exc})", file=sys.stderr)
-        return
+        return False
     counters[direction] += 1
+    return True
 
 
 def label_backfill(config: Config) -> int:
@@ -929,11 +992,9 @@ def label_backfill(config: Config) -> int:
     threads = search_threads(config, since=since)
     counters: Counter = Counter()
     scanned = 0
-    for thread in threads:
-        thread_id = thread.get("id")
-        if not thread_id:
-            continue
-        for message in get_thread_messages(config, thread_id):
+    thread_ids = [t["id"] for t in threads if t.get("id")]
+    for messages in fetch_threads(config, thread_ids):
+        for message in messages:
             if not find_bank(get_header(message, "From")):
                 continue
             scanned += 1
@@ -968,23 +1029,7 @@ def ensure_sheet(config: Config, state: Dict[str, Any]) -> str:
             f"Could not determine spreadsheet ID from create response: {created}"
         )
 
-    headers = [
-        [
-            "txn_date",
-            "amount",
-            "mode",
-            "merchant_or_payee",
-            "account_or_card",
-            "reference_no",
-            "subject",
-            "message_id",
-            "snippet",
-            "synced_at",
-            "tag",
-            "original_amount",
-            "currency",
-        ]
-    ]
+    headers = [SHEET_HEADERS]
 
     config.run_google_cli(
         [
@@ -1012,37 +1057,31 @@ def resolve_tab_name(config: Config, spreadsheet_id: str) -> str:
     return config.tab_name
 
 
-def ensure_header_row(config: Config, spreadsheet_id: str, tab_name: str) -> None:
-    headers = [
-        [
-            "txn_date",
-            "amount",
-            "mode",
-            "merchant_or_payee",
-            "account_or_card",
-            "reference_no",
-            "subject",
-            "message_id",
-            "snippet",
-            "synced_at",
-            "tag",
-            "original_amount",
-            "currency",
-        ]
-    ]
+def ensure_header_row(
+    config: Config, spreadsheet_id: str, tab_name: str, rows: List[List[str]]
+) -> None:
+    """Write the header row only when the sheet's first row differs from it.
 
+    *rows* is updated in place, so later steps see the written header.
+    """
+    if rows and [str(cell).strip() for cell in rows[0]] == SHEET_HEADERS:
+        return
     config.run_google_cli(
         [
             "sheets", "update", spreadsheet_id, f"{tab_name}!A1:M1",
-            "--values-json", json.dumps(headers), "--input", "USER_ENTERED",
+            "--values-json", json.dumps([SHEET_HEADERS]), "--input", "USER_ENTERED",
         ],
     )
+    if rows:
+        rows[0] = list(SHEET_HEADERS)
+    else:
+        rows.append(list(SHEET_HEADERS))
 
 
 def read_sheet_values(config: Config, spreadsheet_id: str, tab_name: str) -> List[List[str]]:
     """Read sheet history; abort on failure so deduplication cannot be bypassed."""
     payload = config.run_google_cli(
-        ["sheets", "get", spreadsheet_id, f"{tab_name}!A:K"],
+        ["sheets", "get", spreadsheet_id, f"{tab_name}!A:M"],
     )
     return payload.get("values", [])
 
@@ -1050,27 +1089,32 @@ def read_sheet_values(config: Config, spreadsheet_id: str, tab_name: str) -> Lis
 TAGGING_TAB = "Tagging"
 
 
-def read_tagging_tab(config: Config, spreadsheet_id: str) -> List[List[str]]:
+def read_tagging_tab(
+    config: Config, spreadsheet_id: str
+) -> Optional[List[List[str]]]:
+    """Return Tagging rows, or None when the read fails."""
     try:
         payload = config.run_google_cli(
             ["sheets", "get", spreadsheet_id, f"{TAGGING_TAB}!A:E"],
         )
         return payload.get("values", [])
-    except RuntimeError:
-        return []
+    except RuntimeError as exc:
+        print(f"  (Tagging read failed, skipping tag sync: {exc})", file=sys.stderr)
+        return None
 
 
 def pull_tags_from_tagging(
-    config: Config, spreadsheet_id: str, tab_name: str
+    config: Config,
+    spreadsheet_id: str,
+    tab_name: str,
+    sheet_rows: List[List[str]],
+    tagging_rows: List[List[str]],
 ) -> int:
-    """Apply user-edited tags from Tagging back to Sheet1 (matched by message_id).
+    """Apply user-edited tags from Tagging to the sheet (matched by message_id).
 
-    Incremental: only column K is rewritten; other columns untouched.
+    Only column K is rewritten. *sheet_rows* is updated in place so later
+    steps in the same run see the pulled tags without reading the sheet again.
     """
-    tagging_rows = read_tagging_tab(config, spreadsheet_id)
-    if len(tagging_rows) < 2:
-        return 0
-
     user_tags: Dict[str, str] = {}
     for row in tagging_rows[1:]:
         if len(row) < 5:
@@ -1079,11 +1123,7 @@ def pull_tags_from_tagging(
         tag = row[3].strip()
         if mid and tag:
             user_tags[mid] = tag
-    if not user_tags:
-        return 0
-
-    sheet_rows = read_sheet_values(config, spreadsheet_id, tab_name)
-    if len(sheet_rows) < 2:
+    if not user_tags or len(sheet_rows) < 2:
         return 0
 
     updated = 0
@@ -1094,17 +1134,15 @@ def pull_tags_from_tagging(
         mid = row[7].strip()
         existing_tag = row[10].strip()
         if mid in user_tags and user_tags[mid] != existing_tag:
-            new_col_k.append([user_tags[mid]])
+            row[10] = user_tags[mid]
             updated += 1
-        else:
-            new_col_k.append([existing_tag])
+        new_col_k.append([row[10].strip()])
 
     if updated and not config.dry_run:
-        last = len(sheet_rows)
         config.run_google_cli(
             [
                 "sheets", "update", spreadsheet_id,
-                f"{tab_name}!K2:K{last}",
+                f"{tab_name}!K2:K{len(sheet_rows)}",
                 "--values-json", json.dumps(new_col_k),
                 "--input", "USER_ENTERED",
             ],
@@ -1112,36 +1150,32 @@ def pull_tags_from_tagging(
     return updated
 
 
-def push_to_tagging(config: Config, spreadsheet_id: str, tab_name: str) -> int:
-    """Append rows in Sheet1 that aren't yet in Tagging (matched by message_id).
+def push_to_tagging(
+    config: Config,
+    spreadsheet_id: str,
+    sheet_rows: List[List[str]],
+    tagging_rows: List[List[str]],
+) -> int:
+    """Append sheet rows that aren't yet in Tagging (matched by message_id).
 
-    Incremental: never clears Tagging — preserves any manual tags or notes.
+    Incremental: never clears Tagging, so manual tags and notes are kept.
     """
-    tagging_rows = read_tagging_tab(config, spreadsheet_id)
-    existing_mids = set()
-    for row in tagging_rows[1:] if len(tagging_rows) > 1 else []:
-        if len(row) >= 5 and row[4].strip():
-            existing_mids.add(row[4].strip())
-
-    sheet_rows = read_sheet_values(config, spreadsheet_id, tab_name)
-    if len(sheet_rows) < 2:
-        return 0
-
+    existing_mids = {
+        row[4].strip() for row in tagging_rows[1:] if len(row) >= 5 and row[4].strip()
+    }
     new_rows: List[List[Any]] = []
     for row in sheet_rows[1:]:
         while len(row) < 11:
             row.append("")
-        mid = row[7].strip()
+        mid = str(row[7]).strip()
         if not mid or mid in existing_mids:
             continue
         date = str(row[0]).lstrip("'").strip()[:10]
-        merchant = row[3]
         try:
             amount: Any = float(str(row[1]).replace(",", ""))
         except ValueError:
             amount = row[1]
-        tag = row[10]
-        new_rows.append([date, merchant, amount, tag, mid])
+        new_rows.append([date, row[3], amount, row[10], mid])
 
     if not new_rows:
         return 0
@@ -1179,8 +1213,8 @@ def write_transactions(
     tab_name: str,
     new_transactions: List[Dict[str, Any]],
     existing_rows: List[List[str]],
-) -> None:
-    """Append new transactions to Sheet1. Existing rows are never touched."""
+) -> List[List[Any]]:
+    """Append new transactions to the sheet and return the appended rows."""
     new_rows = []
     for t in new_transactions:
         new_rows.append(
@@ -1203,9 +1237,9 @@ def write_transactions(
 
     if config.dry_run:
         print(json.dumps(new_rows, indent=2))
-        return
+        return new_rows
     if not new_rows:
-        return
+        return new_rows
 
     config.run_google_cli(
         [
@@ -1215,6 +1249,7 @@ def write_transactions(
             "--input", "USER_ENTERED",
         ],
     )
+    return new_rows
 
 
 def retag_sheet(config: Config, force: bool = False) -> int:
@@ -1230,6 +1265,18 @@ def retag_sheet(config: Config, force: bool = False) -> int:
 
     tab_name = resolve_tab_name(config, spreadsheet_id)
     rows = read_sheet_values(config, spreadsheet_id, tab_name)
+    retag_rows(config, spreadsheet_id, tab_name, rows, force)
+    return 0
+
+
+def retag_rows(
+    config: Config,
+    spreadsheet_id: str,
+    tab_name: str,
+    rows: List[List[Any]],
+    force: bool = False,
+) -> int:
+    """Re-categorise *rows* in place and write changed tags to column K."""
     if len(rows) < 2:
         print("Sheet has no data rows.")
         return 0
@@ -1245,6 +1292,9 @@ def retag_sheet(config: Config, force: bool = False) -> int:
             continue
         new_tag = categorize_merchant(merchant, snippet)
         if new_tag and new_tag != existing_tag:
+            while len(row) < 11:
+                row.append("")
+            row[10] = new_tag
             new_col_k.append([new_tag])
             updated += 1
         else:
@@ -1261,7 +1311,7 @@ def retag_sheet(config: Config, force: bool = False) -> int:
         )
 
     print(f"Re-tagged {updated} rows (of {len(rows) - 1} total).")
-    return 0
+    return updated
 
 
 def scan_unparsed(config: Config) -> int:
@@ -1284,11 +1334,9 @@ def scan_unparsed(config: Config) -> int:
     threads = search_threads(config)
     scanned = 0
     reasons: Counter = Counter()
-    for thread in threads:
-        thread_id = thread.get("id")
-        if not thread_id:
-            continue
-        for message in get_thread_messages(config, thread_id):
+    thread_ids = [t["id"] for t in threads if t.get("id")]
+    for messages in fetch_threads(config, thread_ids):
+        for message in messages:
             message_id = message.get("id")
             if not message_id:
                 continue
@@ -1334,10 +1382,15 @@ def generate_report(config: Config) -> int:
         return 1
 
     tab_name = resolve_tab_name(config, spreadsheet_id)
-    rows = read_sheet_values(config, spreadsheet_id, tab_name)
+    print_report(read_sheet_values(config, spreadsheet_id, tab_name))
+    return 0
+
+
+def print_report(rows: List[List[Any]]) -> None:
+    """Print a monthly spending report with budget comparison for *rows*."""
     if len(rows) < 2:
         print("Sheet has no data rows.")
-        return 0
+        return
 
     # Parse rows into structured data
     monthly: Dict[str, Dict[str, float]] = {}  # "2026-01" -> {"Food": 1234, ...}
@@ -1446,8 +1499,6 @@ def generate_report(config: Config) -> int:
         else:
             print("  All categories within budget!")
 
-    return 0
-
 
 def build_config(args: argparse.Namespace) -> Config:
     load_dotenv(Path(".env").resolve())
@@ -1530,6 +1581,17 @@ def main() -> int:
         "Honors --since and --dry-run.",
     )
     parser.add_argument(
+        "--reprocess", action="store_true",
+        help="Ignore the local processed-mail cache and re-parse every mail in "
+        "the search window that is not in the sheet. Use with --since after a "
+        "parser fix.",
+    )
+    parser.add_argument(
+        "--full", action="store_true",
+        help="After syncing, retag, print the report, and export dashboard data "
+        "in the same process, reusing the sheet rows already read.",
+    )
+    parser.add_argument(
         "--cli", choices=["gog", "gws"],
         help="Google CLI to use (default: GOOGLE_CLI or gog)",
     )
@@ -1548,7 +1610,12 @@ def main() -> int:
     if args.force_retag:
         return retag_sheet(config, force=True)
     state = load_state(config.state_file)
-    processed_ids = set(state.get("processed_message_ids", []))
+    # --reprocess re-checks every mail in the window that is not in the
+    # sheet, so a parser fix can recover mail that an older run skipped.
+    # Dedup then relies on the sheet IDs only (added below).
+    processed_ids = (
+        set() if args.reprocess else set(state.get("processed_message_ids", []))
+    )
     notified_unparsed = set(state.get("notified_unparsed_ids", []))
     retry_ids = set(state.get("retry_message_ids", []))
     newly_seen_ids: set[str] = set()
@@ -1589,13 +1656,22 @@ def main() -> int:
     spreadsheet_id = ensure_sheet(config, state)
     tab_name = config.tab_name
     existing_rows: List[List[str]] = []
+    tagging_rows: Optional[List[List[str]]] = None
     pulled_count = 0
     if spreadsheet_id != "DRY_RUN_SPREADSHEET_ID":
         tab_name = resolve_tab_name(config, spreadsheet_id)
-        if not config.dry_run:
-            ensure_header_row(config, spreadsheet_id, tab_name)
-            pulled_count = pull_tags_from_tagging(config, spreadsheet_id, tab_name)
         existing_rows = read_sheet_values(config, spreadsheet_id, tab_name)
+        if not config.dry_run:
+            ensure_header_row(config, spreadsheet_id, tab_name, existing_rows)
+            tagging_rows = read_tagging_tab(config, spreadsheet_id)
+            if tagging_rows is not None:
+                pulled_count = pull_tags_from_tagging(
+                    config, spreadsheet_id, tab_name, existing_rows, tagging_rows
+                )
+        if args.full:
+            # Retag next to the read, so the column K write cannot land on
+            # rows that moved while Gmail was fetched.
+            retag_rows(config, spreadsheet_id, tab_name, existing_rows)
         for row in existing_rows[1:]:
             if len(row) > 7 and row[7].strip():
                 processed_ids.add(row[7].strip())
@@ -1608,6 +1684,26 @@ def main() -> int:
     label_counts: Counter = Counter()
 
     threads = search_threads(config, since=search_since)
+    known_history: Dict[str, str] = state.get("thread_history_ids", {})
+    thread_history: Dict[str, str] = {}
+    to_fetch: List[str] = []
+    skipped_unchanged = 0
+    for thread in threads:
+        thread_id = thread.get("id")
+        if not thread_id:
+            continue
+        # gws search returns historyId; gog does not, so gog refetches all.
+        history_id = str(thread.get("historyId") or "")
+        if history_id:
+            thread_history[thread_id] = history_id
+        if (
+            not args.reprocess
+            and history_id
+            and known_history.get(thread_id) == history_id
+        ):
+            skipped_unchanged += 1
+            continue
+        to_fetch.append(thread_id)
     thread_ids = {thread.get("id") for thread in threads}
     for mid in sorted(retry_ids - processed_ids):
         payload = config.run_google_cli(["gmail", "get", mid, "--format", "full"])
@@ -1618,14 +1714,13 @@ def main() -> int:
         if thread_id not in thread_ids:
             threads.append({"id": thread_id})
             thread_ids.add(thread_id)
+        if thread_id not in to_fetch:
+            to_fetch.append(thread_id)
     transactions: List[Dict[str, Any]] = []
+    settled_threads: set[str] = set()
 
-    for thread in threads:
-        thread_id = thread.get("id")
-        if not thread_id:
-            continue
-
-        messages = get_thread_messages(config, thread_id)
+    for thread_id, messages in zip(to_fetch, fetch_threads(config, to_fetch)):
+        settled = bool(label_map)
         for message in messages:
             message_id = message.get("id")
             if not message_id:
@@ -1633,7 +1728,8 @@ def main() -> int:
 
             # Label by direction before the processed-id skip so already-synced
             # mail still gets tagged (idempotent — skips mail already labelled).
-            apply_bank_label(config, message, label_map, label_counts)
+            if not apply_bank_label(config, message, label_map, label_counts):
+                settled = False
 
             if message_id in processed_ids or message_id in newly_seen_ids:
                 if args.debug:
@@ -1674,6 +1770,7 @@ def main() -> int:
             }
 
             if reason == "expense_unparsed":
+                settled = False
                 retry_ids.add(message_id)
                 # Looks like a spend but no rule matched — likely an HDFC
                 # wording change. Leave it unprocessed so a future parser
@@ -1698,6 +1795,8 @@ def main() -> int:
                     print(f"[SKIPPED {reason}] {message_id}")
                     print(f"  subj={subject[:80]}")
                     print(f"  snippet={snippet[:120]}")
+        if settled:
+            settled_threads.add(thread_id)
 
     merchant_tag_map = build_merchant_tag_map(existing_rows)
     for txn in transactions:
@@ -1707,18 +1806,35 @@ def main() -> int:
             tag = categorize_merchant(merchant, txn.get("snippet", ""))
         txn["tag"] = tag
 
-    write_transactions(config, spreadsheet_id, tab_name, transactions, existing_rows)
+    new_rows = write_transactions(
+        config, spreadsheet_id, tab_name, transactions, existing_rows
+    )
 
     pushed_count = 0
-    if not config.dry_run and spreadsheet_id and spreadsheet_id != "DRY_RUN_SPREADSHEET_ID":
-        pushed_count = push_to_tagging(config, spreadsheet_id, tab_name)
+    if not config.dry_run and tagging_rows is not None:
+        pushed_count = push_to_tagging(
+            config,
+            spreadsheet_id,
+            existing_rows + [[str(cell) for cell in row] for row in new_rows],
+            tagging_rows,
+        )
 
     if not config.dry_run:
         processed_ids.update(newly_seen_ids)
+        if args.reprocess:
+            processed_ids.update(
+                set(state.get("processed_message_ids", [])) - retry_ids
+            )
         state["retry_message_ids"] = sorted(retry_ids - processed_ids)
         state["processed_message_ids"] = sorted(processed_ids)[-20000:]
         state["notified_unparsed_ids"] = sorted(notified_unparsed)[-5000:]
         state["last_run_date"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        state["thread_history_ids"] = {
+            tid: hid
+            for tid, hid in thread_history.items()
+            if tid in settled_threads
+            or (tid not in to_fetch and known_history.get(tid) == hid)
+        }
         if spreadsheet_id and spreadsheet_id != "DRY_RUN_SPREADSHEET_ID":
             state["spreadsheet_id"] = spreadsheet_id
         save_state(config.state_file, state)
@@ -1763,13 +1879,23 @@ def main() -> int:
 
     print(
         f"Search since: {search_since or f'newer_than:{config.lookback_days}d'} | "
-        f"Scanned threads: {len(threads)} | Parsed new expenses: {len(transactions)} | "
+        f"Scanned threads: {len(threads)} (fetched {len(to_fetch)}, "
+        f"unchanged {skipped_unchanged}) | Parsed new expenses: {len(transactions)} | "
         f"Unparsed expense candidates: {len(new_unparsed)} | "
         f"Unparsed bank mails logged: {len(unparsed_debug)} | "
         f"Labelled credit: {label_counts['credit']}, debit: {label_counts['debit']} | "
         f"Tagging: pulled {pulled_count} edits, pushed {pushed_count} rows | "
         f"Spreadsheet: {spreadsheet_id} | Tab: {tab_name}"
     )
+
+    if args.full and spreadsheet_id != "DRY_RUN_SPREADSHEET_ID":
+        # Report and export from the same snapshot plus the appended rows.
+        from export_dashboard_data import export_rows
+
+        rows = existing_rows + [[str(cell) for cell in row] for row in new_rows]
+        print_report(rows)
+        if not config.dry_run:
+            return export_rows(rows)
     return 0
 
 

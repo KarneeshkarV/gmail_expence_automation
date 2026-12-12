@@ -218,19 +218,18 @@ if ((CPU_USAGE < CPU_THRESHOLD && RAM_USAGE < RAM_THRESHOLD)); then
       RUN="$PYTHON_BIN"
     fi
 
-    run_step "Sync" $RUN "$SCRIPT_DIR/sync_hdfc_expenses.py"
+    # One process: sync, retag, report, and dashboard export share one
+    # sheet snapshot instead of four separate reads.
+    # The alert checks still run when a later step (report, export) fails,
+    # but only if this run's sync phase wrote fresh result files.
+    RUN_STAMP=$(mktemp)
+    sync_rc=0
+    (run_step "Sync" $RUN "$SCRIPT_DIR/sync_hdfc_expenses.py" --full) || sync_rc=$?
+    [[ "$UNPARSED_FILE" -nt "$RUN_STAMP" ]] && check_unparsed
+    [[ "$HEALTH_FILE" -nt "$RUN_STAMP" ]] && check_stale
+    rm -f "$RUN_STAMP"
+    ((sync_rc == 0)) || exit "$sync_rc"
     printf '%s Sync complete.\n' "$(date --iso-8601=seconds)"
-    check_unparsed
-    check_stale
-
-    printf '%s Running retag...\n' "$(date --iso-8601=seconds)"
-    run_step "Retag" $RUN "$SCRIPT_DIR/sync_hdfc_expenses.py" --retag
-
-    printf '%s Generating report...\n' "$(date --iso-8601=seconds)"
-    run_step "Report" $RUN "$SCRIPT_DIR/sync_hdfc_expenses.py" --report
-
-    printf '%s Exporting dashboard data...\n' "$(date --iso-8601=seconds)"
-    run_step "Dashboard export" $RUN "$SCRIPT_DIR/export_dashboard_data.py"
   } >> "$LOG_FILE" 2>&1
 else
   printf '%s Skipped: CPU=%s%% RAM=%s%% (thresholds: CPU<%s%% RAM<%s%%).\n' \
